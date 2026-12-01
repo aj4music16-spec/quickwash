@@ -131,10 +131,19 @@ def seg_clip(out, src, ss, d, cap, speed=1.0):
     run(cmd + ["-filter_complex", fc + f";[{last}]format=yuv420p[v]", "-map", "[v]", *ENC, "-t", str(d), out])
 
 
-def seg_phone(out, src, ss, d, bg, mask):
-    fc = (f"[0:v]fps=30,scale={PH_W}:{PH_H}:force_original_aspect_ratio=increase:flags=lanczos,crop={PH_W}:{PH_H}:0:0,format=rgba[s];"
-          f"[2:v]format=gray[m];[s][m]alphamerge[sm];[1:v][sm]overlay={PH_X}:{PH_Y},format=yuv420p[v]")
-    run(["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-t", str(d), "-i", src, "-loop", "1", "-t", str(d), "-i", bg,
+def seg_phone(out, src, ss, d, bg, mask, blurs=(), still=False):
+    """Screen recording (or one frozen frame of it) in the phone frame. blurs: boxes (x, y, w, h) in phone pixels,
+    used to hide names the recordings happen to show."""
+    if still:
+        png = out + ".still.png"; run(["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-i", src, "-frames:v", "1", png])
+        pre = ["-loop", "1", "-t", str(d), "-i", png]
+    else:
+        pre = ["-ss", str(ss), "-t", str(d), "-i", src]
+    fc = (f"[0:v]fps=30,scale={PH_W}:{PH_H}:force_original_aspect_ratio=increase:flags=lanczos,crop={PH_W}:{PH_H}:0:0,format=rgba[s0];"); last = "s0"
+    for k, (x, y, w, h) in enumerate(blurs):
+        fc += f"[{last}]split[a{k}][b{k}];[b{k}]crop={w}:{h}:{x}:{y},gblur=sigma=20[c{k}];[a{k}][c{k}]overlay={x}:{y}[s{k+1}];"; last = f"s{k+1}"
+    fc += f"[2:v]format=gray[m];[{last}][m]alphamerge[sm];[1:v][sm]overlay={PH_X}:{PH_Y},format=yuv420p[v]"
+    run(["ffmpeg", "-v", "error", "-y", *pre, "-loop", "1", "-t", str(d), "-i", bg,
          "-loop", "1", "-t", str(d), "-i", mask, "-filter_complex", fc, "-map", "[v]", *ENC, "-t", str(d), out])
 
 
@@ -195,9 +204,10 @@ REELS = {
     # D03 — "Your storefront vs your DMs"
     "dos-storefront-vs-dms": [
         ("dms", 4.6, [(0.35, "How much for an SUV?"), (1.5, "u do interiors??"), (2.45, "price for 3 rows"), (3.3, "You free Saturday?")], "Every day. Same DMs."),
-        ("phone", DOS("storefront"), 0.2, 2.0, ("Now I send", "one link.")),
-        ("phone", DOS("storefront"), 7.5, 2.2, ("My packages.", "My prices.")),
-        ("phone", DOS("storefront"), 21.5, 1.6, ("My add-ons.", None)),
+        # frozen before the page scrolls so the blur stays over the "From <contact>" banner iOS adds to links opened from Messages
+        ("phone", DOS("storefront"), 0.4, 2.0, ("Now I send", "one link."), dict(blurs=[(28, 110, 300, 50)], still=True)),
+        ("phone", DOS("storefront"), 10.1, 2.2, ("My packages.", "My prices.")),
+        ("phone", DOS("storefront"), 24.9, 1.6, ("My add-ons.", None)),
         ("phone", DOS("storefront"), 50.2, 2.2, ("They pick a time", "and pay.")),
         ("clip", T(85), 1.5, 1.1, dict(text="Stop typing.")),
         ("clip", T(16), 0.8, 1.1, dict(text="Start detailing.")),
@@ -208,7 +218,7 @@ REELS = {
         ("clip", T(2), 1.0, 1.7, dict(pill="“Can you do a full detail\nThursday?”")),
         ("clip", T(1), 1.5, 1.8, dict(pill="“Can you do a full detail\nThursday?”")),
         ("clip", T(41), 1.0, 1.7, dict(text="Booked from the driveway")),
-        ("phone", DOS("booking"), 8.7, 1.2, ("Package.", None)),
+        ("phone", DOS("booking"), 10.7, 1.2, ("Package.", None)),
         ("phone", DOS("booking"), 11.6, 1.2, ("Date.", None)),
         ("phone", DOS("booking"), 13.4, 1.0, ("Invoice link.", "Done.")),
         ("phone", DOS("booking"), 23.6, 1.0, ("He gets a text.", "He pays.")),
@@ -229,7 +239,7 @@ if __name__ == "__main__":
             if kind == "clip":
                 _, src, ss, d, cap = s; png = os.path.join(wd, f"cap{i:02d}.png"); cap_png(png, **cap); seg_clip(out, src, ss, d, png)
             elif kind == "phone":
-                _, src, ss, d, (h1, h2) = s; bg = os.path.join(wd, f"bg{i:02d}.png"); phone_bg(bg, h1, h2); seg_phone(out, src, ss, d, bg, mask)
+                _, src, ss, d, (h1, h2) = s[:5]; bg = os.path.join(wd, f"bg{i:02d}.png"); phone_bg(bg, h1, h2); seg_phone(out, src, ss, d, bg, mask, **(s[5] if len(s) > 5 else {}))
             elif kind == "dms":
                 _, d, bubbles, head = s; fd = os.path.join(wd, "dms"); dm_frames(fd, d, bubbles, head); seg_frames(out, fd, d)
             elif kind == "qw_end":
