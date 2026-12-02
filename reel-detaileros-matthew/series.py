@@ -1,4 +1,4 @@
-"""Detailers on DetailerOS — Matthew's Mobile Details (3-part series).
+"""Detailers on DetailerOS — Matthew's Mobile Details (3-part series, plus one consolidated cut: "full").
 
 Every episode opens cold on Matthew's own line, uses only his selfie video, the real app and type, and
 ends on the DetailerOS end card. No line of his is used twice across the series.
@@ -187,14 +187,43 @@ EPISODES = {
         ("cam", 29.98, 2.77, dict(text="“It’s completely free, and\nI [[really recommend it.]]”", tag=True), dict(zoom=1.0)),
         ("vo", "t4", 0.2), ("end",),
     ],
+    # all three parts as one continuous video, in the order Matthew says things, with a single end card
+    "full": [
+        ("live", "everything", 0.0),
+        ("cam", 8.72, 1.02, dict(text="“I use it for [[everything.]]”", tag=True, size=84), dict(zoom=1.0)),
+        ("live", "intro", 0.0),
+        ("cam", 1.48, 1.97, dict(text="“This is Matthew with\n[[Matthew’s Mobile Details.]]”"), dict(zoom=1.1)),
+        ("live", "features", 0.0),
+        ("sfx", "tick", 0.0, 0.5), ("phone", BOOK, 10.7, 1.14, "Bookings."),
+        ("sfx", "tick", 0.0, 0.5), ("phone", BOOK, 13.4, 1.12, "Invoices."),
+        ("sfx", "pop", 0.0, 0.45), ("phone", STORE, 10.1, 1.88, "Storefront."),
+        ("cam", 14.19, 1.73, dict(text="“…on my own\n[[personalized packages.]]”", tag=True), dict(zoom=1.0)),
+        ("live", "extra", 0.0),
+        ("cam", 17.57, 1.93, dict(text="“I can also pick up\n[[additional work]]…”", tag=True, size=84), dict(zoom=1.1)),
+        ("cam", 19.50, 2.35, dict(text="“…to make that [[extra money]]\nwhenever I need it most.”", tag=True), dict(zoom=1.0)),
+        ("live", "accept", 0.0),
+        ("cam", 21.88, 2.52, dict(text="“I’m able to either\n[[accept or deny]] them…”", tag=True), dict(zoom=1.1)),
+        ("sfx", "pop", 0.04, 0.45), ("cam", 24.40, 0.80, dict(text="[[Pricing.]]", size=160, y=1180), dict(zoom=1.0)),
+        ("sfx", "pop", 0.04, 0.45), ("cam", 25.20, 0.60, dict(text="[[Location.]]", size=160, y=1180), dict(zoom=1.12)),
+        ("sfx", "pop", 0.04, 0.45), ("cam", 25.80, 0.65, dict(text="[[Distance.]]", size=160, y=1180), dict(zoom=1.0)),
+        ("live", "free", 0.0),
+        ("cam", 26.95, 1.20, dict(text="“It’s also\n[[completely free.]]”", tag=True, size=92), dict(zoom=1.1)),
+        ("cam", 28.15, 0.90, dict(text="“Which is the [[best part.]]”", tag=True, size=84), dict(zoom=1.0)),
+        ("live", "recommend_short", 0.0),
+        ("cam", 31.52, 1.22, dict(text="“I [[really recommend it.]]”", tag=True, size=92), dict(zoom=1.1)),
+        ("vo", "t4", 0.25), ("end",),
+    ],
 }
+# per-episode overrides: the full cut has its own 24.5 s music track and a longer end card so the track's final hit lands on it
+CONFIG = {"full": dict(music=os.path.join(HERE, "audio/music_full.mp3"), music_end=24.5, end=3.45)}
 
 
 def build(name, shots):
     wd = os.path.join(WORK, name); os.makedirs(wd, exist_ok=True)
     mask = os.path.join(wd, "mask.png"); b.phone_mask(mask)
     body = sum(s[2] for s in shots if s[0] == "cam") + sum(s[3] for s in shots if s[0] == "phone") + sum(s[1] for s in shots if s[0] == "card")
-    end_d = END; start = round(MUSIC_END - body - end_d, 2)     # cut the music so its own final hit lands on the end card
+    cfg = CONFIG.get(name, {}); music = cfg.get("music", MUSIC); end_d = cfg.get("end", END)
+    start = max(0.0, round(cfg.get("music_end", MUSIC_END) - body - end_d, 2))     # cut the music so its own final hit lands on the end card
     files, t, voice, sfx = [], 0.0, [], [("whoosh", body - 0.08, 0.55), ("impact", body, 0.7)]
     for i, s in enumerate(shots):
         kind = s[0]
@@ -217,7 +246,7 @@ def build(name, shots):
     video = os.path.join(wd, "video.mp4"); b.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", video])
 
     # audio: music ducks under voice and effects; effects duck under voice; two-pass loudness to -14 LUFS
-    args = ["-i", video, "-i", MUSIC]
+    args = ["-i", video, "-i", music]
     fc = f"[1:a]atrim={start}:{start + dur + 0.2},asetpts=PTS-STARTPTS,volume=0.62,afade=t=in:d=0.04,apad=whole_dur={dur}[bed];"
     i, lab = 2, ""
     for nm, at, g in sfx:
