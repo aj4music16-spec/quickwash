@@ -4,8 +4,12 @@ Skeletons to fill with the video's own material. Steal the format, never the wor
 video's real specifics. Every number and claim in the examples below is made up to show the shape, so
 replace it with a true one or leave a visible blank.
 
-Each angle lists the skeletons, one filled example, and the frame that usually goes with it. When ten hooks
-start to sound alike, pick an angle not used yet.
+Each angle lists the skeletons, one filled example, and a frame that goes with it. The examples come from
+different kinds of video on purpose. For a talking head, the frame is the creator already mid-word with one
+thing moving: a lean in, a prop coming up, a step into the shot. For footage-led video, it is the strongest
+shot with the action already under way.
+
+When ten hooks start to sound alike, pick an angle not used yet.
 
 ## Result first
 - "[Result] in [time]."
@@ -16,28 +20,28 @@ Example: "Six years of dog hair, gone in 40 minutes."
 Frame: the finished result, already on screen, then a hard cut back to the start.
 
 ## Number
-- "[N] [things] that [outcome]."
+- "[N] [things]. [N] [minutes]. [Outcome]."
 - "[Exact figure] for [surprising thing]."
 - "I [did X] [N] times. Here's what changed."
 
-Example: "$11 of supplies. A $300 difference."
-Frame: the number large on screen from frame 0, the thing it counts behind it.
+Example: "Four ingredients. Eleven minutes. Dinner."
+Frame: the four ingredients hit the counter one at a time, each on its count.
 
 ## Callout
 - "If you [situation], [stop / watch / keep] this."
 - "[Specific kind of person]: [the thing they need]."
 - "This is for the person who [habit or problem]."
 
-Example: "If your car doubles as your kids' dining room, watch this."
-Frame: the situation itself, recognisable in under a second.
+Example: "If you work nights and can't sleep past noon, this is for you."
+Frame: the creator to the lens, already talking, pulling a blackout curtain shut behind them.
 
 ## Confession
 - "I [embarrassing truth]."
 - "Nobody admits [thing], and everybody [does it]."
 - "You [private habit]. So did I."
 
-Example: "I hadn't seen my back seat floor since March."
-Frame: a face owning it, or the evidence in close-up.
+Example: "I own a bakery and I can't make a decent pie crust."
+Frame: a face owning it, holding the failed crust up beside it.
 
 ## Contrarian
 - "[Common advice] is [wrong / costing you X]."
@@ -60,32 +64,32 @@ Frame: the peak moment itself, mid-action, no setup.
 - "[Before state]. Give it [time]."
 - "Watch what [one action] does to this."
 
-Example: "This truck hasn't been washed since the wedding."
-Frame: the worst of the before, with one stroke of the after starting.
+Example: "Nobody has touched this bathroom since 1987."
+Frame: the worst corner of the before, a pry bar already under the first tile.
 
 ## Open loop
 - "There's one [thing] that [effect], and it's not [the expected one]."
 - "The [second / last] one is the one nobody does."
 - "I found out why [annoying thing happens]."
 
-Example: "There's one spot every car wash misses."
-Frame: something that makes the question visible: a finger pointing off-frame, a covered object.
+Example: "I found out why my sourdough never rises."
+Frame: something that makes the question visible: the flat loaf dropped on the board in front of the lens.
 
 ## Promise
 - "Your [thing] won't [pain] again."
 - "Do [one thing] and [outcome]."
 - "By [near time], [what they'll have]."
 
-Example: "Your windshield won't fog up again."
-Frame: the pain happening right now, the fix in hand.
+Example: "You'll never untangle a necklace by hand again."
+Frame: the pain happening right now, the fix in hand: the knot in close-up, a pin going in.
 
 ## Missing out
 - "[People like you] already [do X]."
 - "You're paying [cost] for [thing] you could [alternative]."
 - "Everyone on [street / in your field] knows this but you."
 
-Example: "Your neighbours stopped driving to the car wash."
-Frame: the others doing it: the van in the next driveway.
+Example: "Half your gym already warms up like this."
+Frame: the others doing it; the creator mid-rep, glancing at the lens.
 
 ## Mid-action
 - A line that only makes sense because the action is already running:
@@ -101,8 +105,8 @@ Frame: the action already under way; the line narrates it.
 - "You're [doing X] wrong, and it's [costing you Y]."
 - "The [N] [dollar / minute] mistake in every [thing]."
 
-Example: "Stop wiping your dashboard with that."
-Frame: the mistake being made, caught in the act.
+Example: "Stop keeping your tomatoes in the fridge."
+Frame: the mistake being made, caught in the act: a hand halfway into the fridge.
 
 ## New skeletons
 

@@ -39,11 +39,17 @@ you have and state what you assumed in one line.
 
 ### Only true hooks
 
-Never invent a number, a result, a testimonial or a deadline. The hook goes out under the user's name to
-their own customers: a made-up "$47k" or "only 3 spots left" is a false claim they would have to answer
-for, and no payoff can keep a promise that was never true. When a hook needs a figure you don't have, write
-it with a visible blank, such as `[N] cars this month`, and list the blanks at the end so the user can fill
-them in or drop that hook. The same goes for pictures: don't build a hook on a shot nobody has.
+Never invent a number, a result, a testimonial or a deadline, and don't put a claim about the creator in
+their mouth (a job, a credential, years of experience) that they haven't given you. The hook goes out under
+the user's name to their own customers: a made-up "$47k" or "only 3 spots left" is a false claim they would
+have to answer for, and no payoff can keep a promise that was never true. When a hook needs a figure you
+don't have, write it with a visible blank, such as `[N] cars this month`, and list the blanks at the end so
+the user can fill them in or drop that hook. The same goes for pictures: when a hook needs a shot that may
+not exist, say so beside it.
+
+The strongest hook sometimes rests on something you don't know: whether the stain came out, what the
+product really smells like. It can still be the pick. Say what has to be true for it to work, and name the
+hook to fall back on if it isn't.
 
 ## The rules
 
@@ -69,12 +75,15 @@ tightened with "Sharpen it".
   image there is.
 - **Movement in the first second stops the thumb.** A static frame reads as a photo or an ad and gets
   scrolled. Something moves in second one: the subject, the camera, a cut, text punching in. Movement that
-  is the action beats movement added on top of it.
+  is the action beats movement added on top of it. For a talking head that means starting mid-word and
+  mid-gesture: leaning in, a prop coming up into frame, a step into the shot, with the clip trimmed so that
+  frame 0 is the first syllable.
 - **Text on screen has to match what you're saying.** When the text says one thing and the voice another,
   the viewer reads one, half-hears the other and keeps neither. The on-screen text is the spoken line or a
   tight cut of it, the same key words in the same order, there from frame 0 and readable in a glance: about
   3 to 8 words on two lines, clear of the app's top bar, bottom caption area and right-hand buttons. In a
-  silent reel the text is the line.
+  silent reel the text is the line, so the whole line has to fit that limit; a longer thought becomes two
+  cards, the second punching in after the first.
 
 ### What the hook promises
 
@@ -129,10 +138,13 @@ tightened with "Sharpen it".
 ## Writing hooks for a video
 
 1. Pin down the payoff, the viewer, the raw material and the format.
-2. Draft 10 hooks across at least 6 different angles. Ten rewordings of one idea is one hook. For
-   footage-led video, start from the strongest shots that exist and write lines for them, not the reverse.
-3. For each hook, write the line (sayable in about 3 seconds, so roughly 12 words at most) and the frame:
-   what is on screen in second one and what moves.
+2. Draft 10 hooks across at least 6 different angles. Ten rewordings of one idea is one hook. The nine
+   angles under "What the hook promises" count, and so do the three extra shapes in `references/formats.md`
+   (number-led, mid-action, warning). For footage-led video, start from the strongest shots that exist and
+   write lines for them, not the reverse.
+3. For each hook, write the line and the frame. The line is sayable in about 3 seconds: roughly 12 words
+   at most when spoken, 8 at most when it only appears as text. The frame is what is on screen in second
+   one and what moves.
 4. Edit every hook: cover everything after word three and see if it still pulls; strip any intro; split
    double ideas; swap each vague word for the specific one; check that it is true and that this video can
    pay it off.
@@ -147,6 +159,7 @@ Keep it scannable; it is usually read on a phone. No table for the hooks, the li
 ```
 **Payoff:** what the video delivers, in one line
 **For:** the viewer
+**Assumed:** anything you had to guess (format, length, footage)
 
 **10 hooks**
 1. **Angle**: "The line."
@@ -161,28 +174,31 @@ Keep it scannable; it is usually read on a phone. No table for the hooks, the li
 - Pay it off: what the video has to show, and where the loop closes
 
 **Test against it:** #A (angle) and #B (angle)
-**Fill in:** blanks that need a real number, claims to confirm
+**Fill in:** blanks that need a real number, claims to confirm, shots that have to exist
 ```
 
 - The line doubles as the on-screen text unless a shorter cut is needed; give TEXT separately only for the
   pick. In a silent reel, leave SAY out: the line is the text.
-- Leave out "Fill in" when there is nothing to fill.
+- Leave out "Assumed" and "Fill in" when they would be empty.
 - When the user asks for a single hook, still draft ten, then show the winner and the two runners-up.
 
 ## Other jobs
 
 **Fixing a hook or intro the user already has.** Quote it, name the one to three rules it breaks in a line
-each, and give the repaired version of the same idea first, because that is what they asked for. Then offer
-other ways in from different angles, as above, and pick.
+each, and give the repaired version of the same idea first, because that is what they asked for. The
+repair is hook 1 of the ten; the other nine come from different angles, and the rest of the output format
+follows as usual. The pick can be the repair or another one: say which and why.
 
 **Judging hooks the user wrote.** Run the stop test on each, rank them, and give one line per hook saying
 what works or which rule it breaks. Repair the best one, and add options for any strong angle they missed.
 
 **Inside a bigger job** (script, storyboard, SPEC, ad). Do the hook first, by the same process, then write
-the chosen one in as beat one: timing (0 to about 3 s), shot, on-screen text, voice. Show the top three
-with the reason for the pick, not all ten, so the deliverable stays focused. Then check the rest against
-it: the loop stays open until late, the payoff keeps the promise, and no second intro follows the hook. A
-"Hi, I'm…" at second four loses the people the hook just won.
+the chosen one in as beat one. Show the top three with the reason for the pick, not all ten, so the
+deliverable stays focused; keep the Payoff, For, Test against it and Fill in lines. Unless the project
+already has its own script or SPEC layout, write every beat the way the hook is written: a time range and a
+name ("0-3 s · Hook"), then SAY, TEXT and SHOW. Then check the rest against the hook: the loop stays open
+until late, the payoff keeps the promise, and no second intro follows the hook. A "Hi, I'm…" at second four
+loses the people the hook just won.
 
 **Breaking down a hook that worked.** When the user shares a hook that stopped them (a link, a transcript,
 a description), take it apart: the first three words, the angle, the skeleton with its specifics swapped
