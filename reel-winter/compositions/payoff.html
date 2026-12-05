@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+    /* labels sit on a gentle top gradient, never a slab */
+    .tscrim { position: absolute; left: 0; top: 0; width: 1080px; height: 820px; z-index: 2;
+      background: linear-gradient(180deg, rgba(0, 0, 28, 0.50) 0%, rgba(0, 0, 28, 0.34) 45%, rgba(0, 0, 28, 0) 100%); }
+    .txt { position: absolute; z-index: 3; font-family: Poppins, sans-serif; color: #ffffff;
+      text-shadow: 0 3px 18px rgba(0, 0, 12, 0.55), 0 1px 3px rgba(0, 0, 12, 0.55); }
+    .txt span { display: block; white-space: nowrap; }
+    /* package chip: compact navy pill, orange accent */
+    .chip { position: absolute; left: 72px; top: 214px; z-index: 3; padding: 18px 34px 22px 30px; border-radius: 30px;
+      background: rgba(0, 4, 112, 0.92); border-left: 8px solid #ff6600; box-shadow: 0 8px 30px rgba(0, 0, 20, 0.35);
+      font-family: Poppins, sans-serif; color: #ffffff; white-space: nowrap; }
+    .chip .k { display: block; font-weight: 700; font-size: 28px; line-height: 1; letter-spacing: 0.14em; color: #ff6600; }
+    .chip .v { display: block; font-weight: 700; font-size: 54px; line-height: 1.12; letter-spacing: -0.01em; margin-top: 10px; }
+    .chip .v b { font-weight: 700; color: #ffffff; }
+    .note { position: absolute; left: 80px; top: 388px; z-index: 3; font-family: Poppins, sans-serif; font-weight: 600; font-size: 31px;
+      line-height: 1.2; color: #ffffff; white-space: nowrap; text-shadow: 0 2px 12px rgba(0, 0, 12, 0.7), 0 1px 2px rgba(0, 0, 12, 0.6); }
+    #py-logo { position: absolute; left: 72px; top: 196px; width: 168px; height: 168px; z-index: 3; border-radius: 34px; background: #ffffff;
+      box-shadow: 0 8px 28px rgba(0, 0, 20, 0.35); opacity: 0; }
+    #py-logo img { position: absolute; left: 10px; top: 10px; width: 148px; height: 148px; display: block; }
+    #py-h { left: 72px; top: 386px; font-weight: 700; font-size: 72px; line-height: 1.08; letter-spacing: -0.02em; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="payoff" data-width="1080" data-height="1920">
+    <!-- y1: the clean Durango, owner at the open door (IMG_2063, plate blurred) -->
+    <video id="y1" class="clip shot" src="assets/footage/y1-clean-reveal.mp4" data-start="0" data-duration="2.402" data-media-start="0" data-track-index="0" muted playsinline></video>
+    <!-- y2: detailer rinsing a Nissan in front of the customer's house, walks off (IMG_0012_1_12, plate blurred) -->
+    <video id="y2" class="clip shot" src="assets/footage/y2-house.mp4" data-start="2.4" data-duration="2.502" data-media-start="0" data-track-index="0" muted playsinline></video>
+    <div id="payoff-scrim" class="tscrim" data-layout-ignore></div>
+    <div id="py-logo" class="clip" data-start="0" data-duration="4.902" data-track-index="1"><img src="assets/brand/logo.png" alt="QuickWash" /></div>
+    <div id="py-h" class="clip txt" data-start="0" data-duration="4.902" data-track-index="2"><span>Book your</span><span>winter Detail</span></div>
+  </div>
+  <script>
+    (function () {
+      const F = (f) => f / 30;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#py-logo", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: F(8), ease: "power3.out" }, 0.0333);
+      tl.fromTo("#py-h", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: F(8), ease: "power3.out" }, 0.1333);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["payoff"] = tl;
+    })();
+  </script>
+</template>

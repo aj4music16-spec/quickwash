@@ -1,0 +1,91 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #cap-clip { position: absolute; inset: 0; }
+    /* a soft band behind the caption zone (no slab), fades to nothing above and below */
+    #cap-band { position: absolute; left: 0; top: 1020px; width: 1080px; height: 420px;
+      background: linear-gradient(180deg, rgba(0, 0, 28, 0) 0%, rgba(0, 0, 28, 0.36) 40%, rgba(0, 0, 28, 0.36) 70%, rgba(0, 0, 28, 0) 100%); }
+    /* current phrase only: centred in x 72-918, bottom edge at y 1290 */
+    .cap { position: absolute; left: 72px; width: 846px; bottom: 630px; text-align: center; visibility: hidden; }
+    .cap span { display: inline-block; font-family: Poppins, sans-serif; font-weight: 600; font-size: 50px; line-height: 62px; color: #ffffff;
+      letter-spacing: -0.005em; text-shadow: 0 2px 14px rgba(0, 0, 12, 0.75), 0 1px 3px rgba(0, 0, 12, 0.7); }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-clip" class="clip" data-start="0" data-duration="25" data-layout-allow-overflow>
+      <div id="cap-band" data-layout-ignore></div>
+      <div id="cap0" class="cap"><span>Winter roads leave salt</span></div>
+      <div id="cap1" class="cap"><span>and grit all over your car.</span></div>
+      <div id="cap2" class="cap"><span>Before the first storm,</span></div>
+      <div id="cap3" class="cap"><span>we deep-clean the rims,</span></div>
+      <div id="cap4" class="cap"><span>scrub the mats,</span></div>
+      <div id="cap5" class="cap"><span>and hand-wash the paint.</span></div>
+      <div id="cap6" class="cap"><span>Then we finish with</span></div>
+      <div id="cap7" class="cap"><span>ceramic-infused spray wax</span></div>
+      <div id="cap8" class="cap"><span>to help protect the paint.</span></div>
+      <div id="cap9" class="cap"><span>Once the roads get salty,</span></div>
+      <div id="cap10" class="cap"><span>a monthly QuickWash</span></div>
+      <div id="cap11" class="cap"><span>clears away the buildup</span></div>
+      <div id="cap12" class="cap"><span>and refreshes that wax.</span></div>
+      <div id="cap13" class="cap"><span>Book your winter Detail</span></div>
+      <div id="cap14" class="cap"><span>in the QuickWash app.</span></div>
+      <div id="cap15" class="cap"><span>We&#x27;ll meet you in your driveway.</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // each group shows from the frame of its first word's Scribe onset to the next group's onset (or 0.45 s after its last word)
+      const F = (f) => f / 30;
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#cap0", { visibility: "visible" }, 0.2666);
+      tl.fromTo("#cap0 span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 0.2666);
+      tl.set("#cap0", { visibility: "hidden" }, 1.6333);
+      tl.set("#cap1", { visibility: "visible" }, 1.6333);
+      tl.fromTo("#cap1 span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 1.6333);
+      tl.set("#cap1", { visibility: "hidden" }, 3.4333);
+      tl.set("#cap2", { visibility: "visible" }, 3.4333);
+      tl.fromTo("#cap2 span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 3.4333);
+      tl.set("#cap2", { visibility: "hidden" }, 4.9333);
+      tl.set("#cap3", { visibility: "visible" }, 4.9333);
+      tl.fromTo("#cap3 span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 4.9333);
+      tl.set("#cap3", { visibility: "hidden" }, 6.5);
+      tl.set("#cap4", { visibility: "visible" }, 6.5);
+      tl.fromTo("#cap4 span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 6.5);
+      tl.set("#cap4", { visibility: "hidden" }, 7.7);
+      tl.set("#cap5", { visibility: "visible" }, 7.8666);
+      tl.fromTo("#cap5 span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 7.8666);
+      tl.set("#cap5", { visibility: "hidden" }, 9.3666);
+      tl.set("#cap6", { visibility: "visible" }, 9.3666);
+      tl.fromTo("#cap6 span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 9.3666);
+      tl.set("#cap6", { visibility: "hidden" }, 10.3);
+      tl.set("#cap7", { visibility: "visible" }, 10.3);
+      tl.fromTo("#cap7 span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 10.3);
+      tl.set("#cap7", { visibility: "hidden" }, 12.2);
+      tl.set("#cap8", { visibility: "visible" }, 12.2);
+      tl.fromTo("#cap8 span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 12.2);
+      tl.set("#cap8", { visibility: "hidden" }, 13.7);
+      tl.set("#cap9", { visibility: "visible" }, 13.7);
+      tl.fromTo("#cap9 span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 13.7);
+      tl.set("#cap9", { visibility: "hidden" }, 15.3333);
+      tl.set("#cap10", { visibility: "visible" }, 15.3666);
+      tl.fromTo("#cap10 span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 15.3666);
+      tl.set("#cap10", { visibility: "hidden" }, 16.5333);
+      tl.set("#cap11", { visibility: "visible" }, 16.5333);
+      tl.fromTo("#cap11 span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 16.5333);
+      tl.set("#cap11", { visibility: "hidden" }, 17.9666);
+      tl.set("#cap12", { visibility: "visible" }, 17.9666);
+      tl.fromTo("#cap12 span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 17.9666);
+      tl.set("#cap12", { visibility: "hidden" }, 19.7333);
+      tl.set("#cap13", { visibility: "visible" }, 20.1333);
+      tl.fromTo("#cap13 span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 20.1333);
+      tl.set("#cap13", { visibility: "hidden" }, 21.2333);
+      tl.set("#cap14", { visibility: "visible" }, 21.2333);
+      tl.fromTo("#cap14 span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 21.2333);
+      tl.set("#cap14", { visibility: "hidden" }, 22.5333);
+      tl.set("#cap15", { visibility: "visible" }, 22.5333);
+      tl.fromTo("#cap15 span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 22.5333);
+      tl.set("#cap15", { visibility: "hidden" }, 24.5);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

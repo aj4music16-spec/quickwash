@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+    /* labels sit on a gentle top gradient, never a slab */
+    .tscrim { position: absolute; left: 0; top: 0; width: 1080px; height: 820px; z-index: 2;
+      background: linear-gradient(180deg, rgba(0, 0, 28, 0.50) 0%, rgba(0, 0, 28, 0.34) 45%, rgba(0, 0, 28, 0) 100%); }
+    .txt { position: absolute; z-index: 3; font-family: Poppins, sans-serif; color: #ffffff;
+      text-shadow: 0 3px 18px rgba(0, 0, 12, 0.55), 0 1px 3px rgba(0, 0, 12, 0.55); }
+    .txt span { display: block; white-space: nowrap; }
+    /* package chip: compact navy pill, orange accent */
+    .chip { position: absolute; left: 72px; top: 214px; z-index: 3; padding: 18px 34px 22px 30px; border-radius: 30px;
+      background: rgba(0, 4, 112, 0.92); border-left: 8px solid #ff6600; box-shadow: 0 8px 30px rgba(0, 0, 20, 0.35);
+      font-family: Poppins, sans-serif; color: #ffffff; white-space: nowrap; }
+    .chip .k { display: block; font-weight: 700; font-size: 28px; line-height: 1; letter-spacing: 0.14em; color: #ff6600; }
+    .chip .v { display: block; font-weight: 700; font-size: 54px; line-height: 1.12; letter-spacing: -0.01em; margin-top: 10px; }
+    .chip .v b { font-weight: 700; color: #ffffff; }
+    .note { position: absolute; left: 80px; top: 388px; z-index: 3; font-family: Poppins, sans-serif; font-weight: 600; font-size: 31px;
+      line-height: 1.2; color: #ffffff; white-space: nowrap; text-shadow: 0 2px 12px rgba(0, 0, 12, 0.7), 0 1px 2px rgba(0, 0, 12, 0.6); }
+    #pr-bar { position: absolute; left: 76px; top: 226px; width: 86px; height: 8px; border-radius: 4px; background: #ff6600; z-index: 3; opacity: 0; }
+    #pr-h { left: 72px; top: 252px; font-weight: 700; font-size: 70px; line-height: 1.1; letter-spacing: -0.02em; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="protect" data-width="1080" data-height="1920">
+    <!-- p1: detailer wiping down the roof, wet hood in front (IMG_3734, plate blurred) -->
+    <video id="p1" class="clip shot" src="assets/footage/p1-roof-wipe.mp4" data-start="0" data-duration="2.202" data-media-start="0" data-track-index="0" muted playsinline></video>
+    <!-- p2: the clean, glossy rear quarter (IMG_2057) -->
+    <video id="p2" class="clip shot" src="assets/footage/p2-gloss-quarter.mp4" data-start="2.2" data-duration="2.202" data-media-start="0" data-track-index="0" muted playsinline></video>
+    <div id="protect-scrim" class="tscrim" data-layout-ignore></div>
+    <div id="pr-bar" class="clip" data-start="0" data-duration="4.402" data-track-index="1"></div>
+    <div id="pr-h" class="clip txt" data-start="0" data-duration="4.402" data-track-index="2"><span>Up to 1 month of</span><span>paint protection</span></div>
+  </div>
+  <script>
+    (function () {
+      const F = (f) => f / 30;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#pr-bar", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: F(8), ease: "power3.out" }, 0.0333);
+      tl.fromTo("#pr-h", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: F(8), ease: "power3.out" }, 0.1);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["protect"] = tl;
+    })();
+  </script>
+</template>

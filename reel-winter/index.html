@@ -1,0 +1,51 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"navy","type":"color","label":"Brand navy","default":"#000099"},
+    {"id":"accent","type":"color","label":"Brand orange","default":"#ff6600"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: Poppins, sans-serif; }
+      #stage { position: absolute; inset: 0; background: #000; }
+    </style>
+  </head>
+  <body>
+    <!-- "Get your car ready for winter" (QuickWash Instagram Reel). 1080x1920, 30 fps, 750 frames. Every cut sits on a spoken
+         word (tools/vo_plan.py -> tools/cues.json -> tools/build.py). -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25" data-width="1080" data-height="1920">
+      <div id="stage" data-layout-ignore></div>
+      <!-- 1. HOOK: dirty lower doors, cut on the first blast of water -->
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="3.3687"
+        data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+      <!-- 2. PRE-WINTER DETAIL: foam, rims, mats, hand wash + Detail $249 chip -->
+      <div id="detail" data-composition-id="detail" data-composition-src="compositions/detail.html" data-start="3.3666" data-duration="5.9353"
+        data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <!-- 3. PROTECTION: finishing wipe, glossy panel + 'Up to 1 month of paint protection' -->
+      <div id="protect" data-composition-id="protect" data-composition-src="compositions/protect.html" data-start="9.3" data-duration="4.402"
+        data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 3"></div>
+      <!-- 4. WINTER ROUTINE: another car, rinse, hand wash, door jamb + Monthly QuickWash $99 chip -->
+      <div id="winter" data-composition-id="winter" data-composition-src="compositions/winter.html" data-start="13.7" data-duration="6.402"
+        data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 4"></div>
+      <!-- 5. PAYOFF: the clean car, then the customer's house + logo and 'Book your winter Detail' -->
+      <div id="payoff" data-composition-id="payoff" data-composition-src="compositions/payoff.html" data-start="20.1" data-duration="4.902"
+        data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <!-- VO captions over the whole film (current phrase only) -->
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="25"
+        data-track-index="6" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 8"></div>
+      <!-- premix: nat sound + Liam (eleven_v3) + ElevenLabs bed, -14 LUFS (tools/mix.py) -->
+      <audio id="mix" class="clip" data-start="0" data-duration="25" data-track-index="7" data-volume="1" src="assets/audio/mix.m4a"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
