@@ -1,0 +1,232 @@
+{
+ "fps": 30,
+ "film_end": 23.5,
+ "vo": {
+  "file": "vo_t1",
+  "at": 0.35
+ },
+ "cuts": {
+  "hook": 0.0,
+  "t1": 3.4,
+  "t2": 5.8667,
+  "u1": 9.4,
+  "u2": 12.6,
+  "u3": 14.2,
+  "u4": 16.4,
+  "end": 18.4
+ },
+ "points": {
+  "included": 6.2,
+  "total": 7.0667,
+  "next": 8.2667
+ },
+ "captions": [
+  {
+   "text": "When someone asks what a full detail costs,",
+   "from": 0.4333,
+   "to": 2.8
+  },
+  {
+   "text": "don't make them piece it together",
+   "from": 2.8,
+   "to": 4.1667
+  },
+  {
+   "text": "from five messages.",
+   "from": 4.1667,
+   "to": 5.8667
+  },
+  {
+   "text": "Show what's included,",
+   "from": 5.8667,
+   "to": 6.9333
+  },
+  {
+   "text": "the total, and what to do next.",
+   "from": 6.9333,
+   "to": 9.4
+  },
+  {
+   "text": "Here's what that looks like in DetailerOS.",
+   "from": 9.4,
+   "to": 11.8
+  }
+ ],
+ "words": [
+  {
+   "w": "When",
+   "start": 0.43,
+   "end": 0.51
+  },
+  {
+   "w": "someone",
+   "start": 0.57,
+   "end": 0.75
+  },
+  {
+   "w": "asks",
+   "start": 0.83,
+   "end": 1.09
+  },
+  {
+   "w": "what",
+   "start": 1.15,
+   "end": 1.23
+  },
+  {
+   "w": "a",
+   "start": 1.27,
+   "end": 1.35
+  },
+  {
+   "w": "full",
+   "start": 1.41,
+   "end": 1.57
+  },
+  {
+   "w": "detail",
+   "start": 1.61,
+   "end": 1.89
+  },
+  {
+   "w": "costs,",
+   "start": 1.99,
+   "end": 2.35
+  },
+  {
+   "w": "don't",
+   "start": 2.79,
+   "end": 2.93
+  },
+  {
+   "w": "make",
+   "start": 2.97,
+   "end": 3.11
+  },
+  {
+   "w": "them",
+   "start": 3.15,
+   "end": 3.33
+  },
+  {
+   "w": "piece",
+   "start": 3.39,
+   "end": 3.59
+  },
+  {
+   "w": "it",
+   "start": 3.63,
+   "end": 3.73
+  },
+  {
+   "w": "together",
+   "start": 3.77,
+   "end": 4.13
+  },
+  {
+   "w": "from",
+   "start": 4.17,
+   "end": 4.35
+  },
+  {
+   "w": "five",
+   "start": 4.45,
+   "end": 4.75
+  },
+  {
+   "w": "messages.",
+   "start": 4.83,
+   "end": 5.35
+  },
+  {
+   "w": "Show",
+   "start": 5.87,
+   "end": 5.99
+  },
+  {
+   "w": "what's",
+   "start": 6.01,
+   "end": 6.15
+  },
+  {
+   "w": "included,",
+   "start": 6.19,
+   "end": 6.63
+  },
+  {
+   "w": "the",
+   "start": 6.93,
+   "end": 7.01
+  },
+  {
+   "w": "total,",
+   "start": 7.07,
+   "end": 7.39
+  },
+  {
+   "w": "and",
+   "start": 7.75,
+   "end": 7.83
+  },
+  {
+   "w": "what",
+   "start": 7.87,
+   "end": 7.97
+  },
+  {
+   "w": "to",
+   "start": 8.01,
+   "end": 8.09
+  },
+  {
+   "w": "do",
+   "start": 8.13,
+   "end": 8.21
+  },
+  {
+   "w": "next.",
+   "start": 8.27,
+   "end": 8.59
+  },
+  {
+   "w": "Here's",
+   "start": 9.41,
+   "end": 9.55
+  },
+  {
+   "w": "what",
+   "start": 9.59,
+   "end": 9.67
+  },
+  {
+   "w": "that",
+   "start": 9.71,
+   "end": 9.81
+  },
+  {
+   "w": "looks",
+   "start": 9.83,
+   "end": 9.99
+  },
+  {
+   "w": "like",
+   "start": 10.01,
+   "end": 10.13
+  },
+  {
+   "w": "in",
+   "start": 10.17,
+   "end": 10.29
+  },
+  {
+   "w": "Detailer",
+   "start": 10.33,
+   "end": 10.75
+  },
+  {
+   "w": "OS.",
+   "start": 10.83,
+   "end": 11.19
+  }
+ ]
+}

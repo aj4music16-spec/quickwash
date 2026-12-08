@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; font-weight: 500; src: url("assets/fonts/Inter-Medium.otf") format("opentype"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url("assets/fonts/Inter-SemiBold.otf") format("opentype"); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url("assets/fonts/Inter-Bold.otf") format("opentype"); }
+      @font-face { font-family: "Inter Display"; font-weight: 700; src: url("assets/fonts/InterDisplay-Bold.otf") format("opentype"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: Inter, sans-serif; }
+      #stage { position: absolute; inset: 0; background: #000; }
+      .shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .tscrim { position: absolute; left: 0; top: 0; width: 1080px; height: 900px;
+        background: linear-gradient(180deg, rgba(8, 14, 28, 0.55) 0%, rgba(8, 14, 28, 0.32) 50%, rgba(8, 14, 28, 0) 100%); }
+      .bscrim { position: absolute; left: 0; top: 1040px; width: 1080px; height: 400px;
+        background: linear-gradient(180deg, rgba(8, 14, 28, 0) 0%, rgba(8, 14, 28, 0.40) 40%, rgba(8, 14, 28, 0.40) 72%, rgba(8, 14, 28, 0) 100%); }
+      /* hook: a designed chat-bubble illustration (not a phone notification: no contact, no number, no app chrome) */
+      #hk-h { position: absolute; left: 72px; top: 196px; color: #fff; font-family: "Inter Display", Inter, sans-serif; font-weight: 700;
+        font-size: 84px; line-height: 1.04; letter-spacing: -0.025em; text-shadow: 0 3px 18px rgba(0, 0, 0, 0.5); }
+      #hk-h span { display: block; white-space: nowrap; }
+      #bub { position: absolute; left: 72px; top: 250px; width: 846px; }
+      #bub .lab { display: inline-block; padding: 8px 18px; border-radius: 22px; background: rgba(10, 16, 30, 0.72); color: rgba(255, 255, 255, 0.92);
+        font-weight: 600; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase; }
+      #bub .b { position: relative; margin-top: 18px; display: inline-block; max-width: 760px; padding: 30px 40px 34px; border-radius: 48px 48px 48px 14px;
+        background: #ffffff; color: #121212; font-weight: 600; font-size: 54px; line-height: 1.16; letter-spacing: -0.01em;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35); }
+      #bub .b i { position: absolute; left: -2px; bottom: -14px; width: 34px; height: 30px; background: #fff;
+        clip-path: polygon(0 0, 100% 0, 0 100%); }
+      /* teach card */
+      #tc { position: absolute; left: 60px; top: 190px; width: 870px; padding: 40px 48px 44px; border-radius: 40px; background: rgba(15, 28, 53, 0.86);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35); }
+      #tc h2 { font-family: "Inter Display", Inter, sans-serif; font-weight: 700; font-size: 70px; line-height: 1.05; letter-spacing: -0.02em; color: #fff; }
+      #tc ol { list-style: none; margin-top: 26px; }
+      #tc li { display: flex; align-items: center; gap: 26px; margin-top: 22px; color: #fff; font-weight: 700; font-size: 58px; line-height: 1.1;
+        letter-spacing: -0.015em; }
+      #tc li b { flex: 0 0 76px; height: 76px; border-radius: 50%; background: #FF6F01; display: grid; place-items: center; font-size: 42px; }
+      /* UI section */
+      #uibg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 38%, #1b2d52 0%, #0F1C35 62%); }
+      #dev { position: absolute; left: 60px; top: 276px; width: 870px; height: 870px; border-radius: 42px; background: #070d1a;
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.14), 0 30px 80px rgba(0, 0, 0, 0.45); }
+      .scr { position: absolute; left: 70px; top: 286px; width: 850px; height: 850px; border-radius: 32px; overflow: hidden; background: #fff; }
+      .step { position: absolute; left: 60px; top: 192px; height: 62px; padding: 0 28px 0 22px; border-radius: 31px; background: #ffffff; color: #0F1C35;
+        border-left: 10px solid #FF6F01;
+        font-weight: 700; font-size: 32px; line-height: 62px; white-space: nowrap; }
+      #tag { position: absolute; right: 150px; top: 206px; color: rgba(255, 255, 255, 0.72); font-weight: 500; font-size: 28px; line-height: 34px; white-space: nowrap; }
+      .ring { position: absolute; border-radius: 26px; border: 5px solid #FF6F01; box-shadow: 0 0 0 4px rgba(255, 111, 1, 0.22); opacity: 0; }
+      /* end card: as the real DetailerOS end card (light ground, app icon, black headline, one orange word) */
+      #endbg { position: absolute; inset: 0; background: #f4f4f2; }
+      #icon { position: absolute; left: 350px; top: 400px; width: 290px; height: 290px; border-radius: 64px; box-shadow: 0 18px 46px rgba(0, 0, 0, 0.16); }
+      #wm { position: absolute; left: 60px; width: 870px; top: 718px; text-align: center; color: #55585f; font-weight: 600; font-size: 40px; letter-spacing: -0.005em; }
+      #cta { position: absolute; left: 60px; width: 870px; top: 860px; text-align: center; color: #121212; font-family: "Inter Display", Inter, sans-serif;
+        font-weight: 700; font-size: 78px; line-height: 1.06; letter-spacing: -0.03em; }
+      #cta span { display: block; white-space: nowrap; }
+      #cta em { font-style: normal; color: #DB5E00; }
+      /* captions: current phrase only, centred in x 72-918, bottom edge at y 1300 */
+      .cap { position: absolute; left: 72px; width: 846px; bottom: 620px; text-align: center; }
+      .cap span { display: inline-block; font-weight: 600; font-size: 50px; line-height: 62px; color: #fff; letter-spacing: -0.005em;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.7); }
+    </style>
+  </head>
+  <body>
+    <!-- OS01 "How much for a full detail?" (DetailerOS Instagram Reel), hook A. 1080x1920, 30 fps, 705 frames.
+         Built by tools/build.py from tools/cues.json; do not edit by hand. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="23.5" data-width="1080" data-height="1920">
+      <div id="stage" data-layout-ignore></div>
+      <!-- HOOK A (0 - 3.4 s): IMG_2040 63.5 s: detail brush inside the wheel -->
+      <video id="v-hook" class="clip shot" src="assets/footage/hA-rim-brush.mp4" data-start="0" data-duration="3.4" data-media-start="0" data-track-index="0" muted playsinline></video>
+      <div id="hk-scrim" class="clip tscrim" data-start="0" data-duration="3.4" data-track-index="2" data-layout-ignore></div>
+      
+      <div id="bub" class="clip" data-start="0" data-duration="3.4" data-track-index="4"><span class="lab">Illustrative message</span><br /><span class="b">Hey, how much for a full detail?<i></i></span></div>
+      <!-- TEACH (3.4 - 9.4 s): IMG_2035 carpet scrub, IMG_2041 foam cannon -->
+      <video id="v-t1" class="clip shot" src="assets/footage/t1-carpet-scrub.mp4" data-start="3.4" data-duration="2.4667" data-media-start="0" data-track-index="0" muted playsinline></video>
+      <video id="v-t2" class="clip shot" src="assets/footage/t2-foam-cannon.mp4" data-start="5.8667" data-duration="3.5333" data-media-start="0" data-track-index="0" muted playsinline></video>
+      <div id="tc" class="clip" data-start="3.4" data-duration="6" data-track-index="3">
+        <h2>Send one quote:</h2>
+        <ol><li id="p1"><b>1</b>What&#x27;s included</li><li id="p2"><b>2</b>The total</li><li id="p3"><b>3</b>One next step</li></ol>
+      </div>
+      <div id="bscrim" class="clip bscrim" data-start="0" data-duration="9.4" data-track-index="2" data-layout-ignore></div>
+      <!-- UI (9.4 - 18.4 s): real DetailerOS screen recordings, muted, in a plain device frame -->
+      <div id="uibg" class="clip" data-start="9.4" data-duration="9" data-track-index="10" data-layout-ignore></div>
+      <div id="dev" class="clip" data-start="9.4" data-duration="9" data-track-index="10"></div>
+      <video id="v-u1" class="clip scr" src="assets/screens/u1-storefront-package.mp4" data-start="9.4" data-duration="3.2" data-media-start="0" data-track-index="11" muted playsinline></video>
+      <div id="lb-u1" class="clip step" data-start="9.4" data-duration="3.2" data-track-index="13">What&#x27;s included</div>
+      <video id="v-u2" class="clip scr" src="assets/screens/u2-booking-package.mp4" data-start="12.6" data-duration="1.6" data-media-start="0" data-track-index="11" muted playsinline></video>
+      <div id="lb-u2" class="clip step" data-start="12.6" data-duration="1.6" data-track-index="13">Pick the package</div>
+      <video id="v-u3" class="clip scr" src="assets/screens/u3-booking-scroll.mp4" data-start="14.2" data-duration="2.2" data-media-start="0" data-track-index="11" muted playsinline></video>
+      <div id="lb-u3" class="clip step" data-start="14.2" data-duration="2.2" data-track-index="13">Next step: a payment link</div>
+      <video id="v-u4" class="clip scr" src="assets/screens/u4-booking-total-sms.mp4" data-start="16.4" data-duration="2" data-media-start="0" data-track-index="11" muted playsinline></video>
+      <div id="lb-u4" class="clip step" data-start="16.4" data-duration="2" data-track-index="13">The total, sent by text</div>
+      <div id="ring0" class="clip ring" data-start="10.85" data-duration="1.65" data-track-index="14" style="left:92px; top:414px; width:806px; height:612px"></div>
+      <div id="ring1" class="clip ring" data-start="12.95" data-duration="1.2" data-track-index="14" style="left:84px; top:886px; width:826px; height:100px"></div>
+      <div id="ring2" class="clip ring" data-start="16.65" data-duration="1.7" data-track-index="14" style="left:74px; top:922px; width:842px; height:86px"></div>
+      <div id="tag" class="clip" data-start="9.4" data-duration="9" data-track-index="13">Example pricing</div>
+      <!-- END (18.4 - 23.5 s) -->
+      <div id="endbg" class="clip" data-start="18.4" data-duration="5.1" data-track-index="30" data-layout-ignore></div>
+      <img id="icon" class="clip" src="assets/brand/detaileros-icon.png" alt="DetailerOS app icon" data-start="18.4" data-duration="5.1" data-track-index="31" />
+      <div id="wm" class="clip" data-start="18.4" data-duration="5.1" data-track-index="31">DetailerOS</div>
+      <div id="cta" class="clip" data-start="18.4" data-duration="5.1" data-track-index="32"><span>Build your <em>storefront</em></span><span>in DetailerOS.</span></div>
+      <!-- VO captions (Scribe word onsets) -->
+      <div id="cap0" class="clip cap" data-start="0.4333" data-duration="2.3667" data-track-index="20"><span>When someone asks what a full detail costs,</span></div>
+      <div id="cap1" class="clip cap" data-start="2.8" data-duration="1.3667" data-track-index="20"><span>don&#x27;t make them piece it together</span></div>
+      <div id="cap2" class="clip cap" data-start="4.1667" data-duration="1.7" data-track-index="20"><span>from five messages.</span></div>
+      <div id="cap3" class="clip cap" data-start="5.8667" data-duration="1.0666" data-track-index="20"><span>Show what&#x27;s included,</span></div>
+      <div id="cap4" class="clip cap" data-start="6.9333" data-duration="2.4667" data-track-index="20"><span>the total, and what to do next.</span></div>
+      <div id="cap5" class="clip cap" data-start="9.4" data-duration="2.4" data-track-index="20"><span>Here&#x27;s what that looks like in DetailerOS.</span></div>
+      <audio id="mix" class="clip" data-start="0" data-duration="23.5" data-track-index="40" data-volume="1" src="assets/audio/mix_A.m4a"></audio>
+    </div>
+    <script>
+      const F = (f) => f / 30;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#bub .lab", { opacity: 0 }, { opacity: 1, duration: F(5) }, 0.2);
+      tl.fromTo("#bub .b", { opacity: 0, y: 26, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: F(9), ease: "back.out(1.6)", transformOrigin: "0% 100%" }, 0.30000000000000004);
+      
+      tl.fromTo("#tc", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: F(7), ease: "power3.out" }, 3.4);
+      tl.fromTo("#p1", { opacity: 0.28, x: 0 }, { opacity: 1, x: 0, duration: F(5), ease: "power2.out" }, 6.2);
+      tl.fromTo("#p2", { opacity: 0.28, x: 0 }, { opacity: 1, x: 0, duration: F(5), ease: "power2.out" }, 7.0667);
+      tl.fromTo("#p3", { opacity: 0.28, x: 0 }, { opacity: 1, x: 0, duration: F(5), ease: "power2.out" }, 8.2667);
+      tl.fromTo("#ring0", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: F(6), ease: "power2.out" }, 10.85);
+      tl.fromTo("#ring1", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: F(6), ease: "power2.out" }, 12.95);
+      tl.fromTo("#ring2", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: F(6), ease: "power2.out" }, 16.65);
+      tl.fromTo("#icon", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: F(9), ease: "back.out(1.5)" }, 18.4);
+      tl.fromTo("#wm", { opacity: 0 }, { opacity: 1, duration: F(8) }, 18.55);
+      tl.fromTo("#cta", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: F(9), ease: "power3.out" }, 18.65);
+      tl.fromTo("#cap0 span", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 0.4333);
+      tl.fromTo("#cap1 span", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 2.8);
+      tl.fromTo("#cap2 span", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 4.1667);
+      tl.fromTo("#cap3 span", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 5.8667);
+      tl.fromTo("#cap4 span", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 6.9333);
+      tl.fromTo("#cap5 span", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: F(4), ease: "power2.out" }, 9.4);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
