@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+    /* legibility without slabs: gentle navy gradient scrims over the footage + a soft text shadow */
+    .tscrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1000px; z-index: 2;
+      background: linear-gradient(180deg, rgba(0, 0, 40, 0.62) 0%, rgba(0, 0, 40, 0.42) 50%, rgba(0, 0, 40, 0) 100%); }
+    .bscrim { position: absolute; left: 0; top: 760px; width: 1080px; height: 1160px; z-index: 2;
+      background: linear-gradient(180deg, rgba(0, 0, 40, 0) 0%, rgba(0, 0, 40, 0.5) 22%, rgba(0, 0, 40, 0.66) 50%, rgba(0, 0, 40, 0.6) 100%); }
+    .txt { position: absolute; z-index: 3; font-family: Poppins, sans-serif; color: #ffffff;
+      text-shadow: 0 3px 18px rgba(0, 0, 20, 0.55), 0 1px 2px rgba(0, 0, 20, 0.5); }
+    .txt span { display: block; white-space: nowrap; }
+    .chip { position: absolute; z-index: 3; height: 68px; padding: 0 28px 0 22px; display: flex; align-items: center; gap: 12px;
+      border-radius: 34px; background: #e85d00; color: #ffffff; font-family: Poppins, sans-serif; font-weight: 700;
+      font-size: 36px; line-height: 1; letter-spacing: 0.01em; white-space: nowrap; box-shadow: 0 6px 24px rgba(0, 0, 30, 0.3); }
+    .chip svg { width: 28px; height: 37px; display: block; flex: none; }
+    /* coupon: white ticket, half-circle notches cut left and right, dashed inner rule */
+    .tk { position: absolute; z-index: 3; background: #ffffff; border-radius: 28px; font-family: Poppins, sans-serif; text-align: center;
+      -webkit-mask: radial-gradient(circle at 0 50%, transparent 26px, #000 27px) left / 51% 100% no-repeat,
+                    radial-gradient(circle at 100% 50%, transparent 26px, #000 27px) right / 51% 100% no-repeat;
+      mask: radial-gradient(circle at 0 50%, transparent 26px, #000 27px) left / 51% 100% no-repeat,
+            radial-gradient(circle at 100% 50%, transparent 26px, #000 27px) right / 51% 100% no-repeat; }
+    .tk-wrap { position: absolute; z-index: 3; filter: drop-shadow(0 10px 28px rgba(0, 0, 30, 0.45)); }
+    .tk-in { position: absolute; inset: 14px 40px; border: 3px dashed rgba(0, 0, 153, 0.28); border-radius: 18px; }
+    #cd-wrap { left: 75px; top: 214px; width: 840px; height: 336px; opacity: 0; }
+    #cd-tk { left: 0; top: 0; width: 840px; height: 336px; }
+    #cd-lab { position: absolute; left: 0; right: 0; top: 46px; color: #e85d00; font-weight: 700; font-size: 38px; line-height: 1; letter-spacing: 0.14em; }
+    #cd-code { position: absolute; left: 0; right: 0; top: 112px; color: var(--navy, #000099); font-weight: 700; font-size: 110px; line-height: 1; letter-spacing: 0.03em; }
+    #cd-foot { position: absolute; left: 0; right: 0; top: 248px; color: var(--navy, #000099); font-weight: 600; font-size: 38px; line-height: 1; letter-spacing: 0.01em; }
+  </style>
+  <div id="root" data-composition-id="code" data-width="1080" data-height="1920">
+    <!-- c1: rinse strips the foam to gloss, QuickWash van behind (IMG_6398 16.20 s, plate blurred) -->
+    <video id="c1" class="clip shot" src="assets/footage/c1-rinse-gloss.mp4" data-start="0" data-duration="3.302" data-media-start="0" data-track-index="0" muted playsinline></video>
+    <div id="cd-scrim" class="tscrim" data-layout-ignore style="height: 760px"></div>
+    <div id="cd-wrap" class="clip tk-wrap" data-start="0" data-duration="3.302" data-track-index="1">
+      <div id="cd-tk" class="tk"><div class="tk-in"></div><div id="cd-lab">SIGN UP · USE CODE</div><div id="cd-code">NEWUSER50</div><div id="cd-foot">50% off every package</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const F = (f) => f / 30;
+      const tl = gsap.timeline({ paused: true });
+      // the ticket lands on "code" (film 14.833), fully readable on that frame, settles in 8 frames
+      tl.set("#cd-wrap", { opacity: 1 }, 1.1333);
+      tl.fromTo("#cd-wrap", { scale: 0.86, rotation: -3, transformOrigin: "50% 50%" }, { scale: 1, rotation: 0, duration: F(9), ease: "back.out(1.8)" }, 1.1333);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["code"] = tl;
+    })();
+  </script>
+</template>
