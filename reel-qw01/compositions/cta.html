@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+    .tscrim { position: absolute; left: 0; top: 0; width: 1080px; height: 860px; z-index: 2;
+      background: linear-gradient(180deg, rgba(0, 0, 40, 0.52) 0%, rgba(0, 0, 40, 0.36) 45%, rgba(0, 0, 40, 0) 100%); }
+    .txt { position: absolute; z-index: 3; font-family: Poppins, sans-serif; color: #ffffff;
+      text-shadow: 0 3px 18px rgba(0, 0, 12, 0.55), 0 1px 3px rgba(0, 0, 12, 0.55); }
+    .txt span { display: block; white-space: nowrap; }
+    #ct-logo { position: absolute; left: 72px; top: 200px; width: 150px; height: 150px; z-index: 3; border-radius: 32px; background: #ffffff;
+      box-shadow: 0 8px 28px rgba(0, 0, 20, 0.35); opacity: 0; }
+    #ct-logo img { position: absolute; left: 9px; top: 9px; width: 132px; height: 132px; display: block; }
+    #ct-h { left: 72px; top: 378px; font-weight: 700; font-size: 74px; line-height: 1.06; letter-spacing: -0.02em; opacity: 0; }
+    #ct-zip { position: absolute; left: 72px; top: 476px; z-index: 3; padding: 10px 30px 14px; border-radius: 40px; background: #e85d00;
+      font-family: Poppins, sans-serif; font-weight: 700; font-size: 48px; line-height: 1.1; color: #ffffff; white-space: nowrap;
+      box-shadow: 0 8px 26px rgba(0, 0, 20, 0.3); opacity: 0; }
+    #ct-badges { position: absolute; left: 72px; top: 592px; z-index: 3; display: flex; gap: 20px; opacity: 0; }
+    #ct-badges img { height: 84px; display: block; }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <!-- c1: tracking along the clean, dry side; van at the edge (IMG_6438 1.50 s) -->
+    <video id="c1" class="clip shot" src="assets/footage/c1-clean-side.mp4" data-start="0" data-duration="2.202" data-media-start="0" data-track-index="0" muted playsinline></video>
+    <!-- c2: slow arc on the clean front corner (IMG_6432 2.40 s) -->
+    <video id="c2" class="clip shot" src="assets/footage/c2-clean-front.mp4" data-start="2.2" data-duration="2.602" data-media-start="0" data-track-index="0" muted playsinline></video>
+    <div id="cta-scrim" class="tscrim" data-layout-ignore></div>
+    <div id="ct-logo" class="clip" data-start="0" data-duration="4.802" data-track-index="1"><img src="assets/app/logo.png" alt="QuickWash" /></div>
+    <div id="ct-h" class="clip txt" data-start="0" data-duration="4.802" data-track-index="2"><span>Download QuickWash</span></div>
+    <div id="ct-zip" class="clip" data-start="0" data-duration="4.802" data-track-index="3">Check your ZIP.</div>
+    <div id="ct-badges" class="clip" data-start="0" data-duration="4.802" data-track-index="4"><img src="assets/app/app-store-badge.svg" alt="Download on the App Store" /><img src="assets/app/google-play-badge.svg" alt="Get it on Google Play" /></div>
+  </div>
+  <script>
+    (function () {
+      const F = (f) => f / 30;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ct-logo", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: F(8), ease: "power3.out" }, 0.1);
+      tl.fromTo("#ct-h", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: F(8), ease: "power3.out" }, 0.2333);
+      tl.fromTo("#ct-zip", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: F(8), ease: "power3.out" }, 0.3666);
+      tl.fromTo("#ct-badges", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: F(8), ease: "power3.out" }, 0.5);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["cta"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,181 @@
+{
+ "fps": 30,
+ "film_end": 18.0,
+ "cuts": {
+  "h1": 0.0,
+  "v1": 2.0,
+  "v2": 4.1,
+  "app": 6.2,
+  "p1": 9.0,
+  "p2": 11.1,
+  "c1": 13.2,
+  "c2": 15.4,
+  "end": 18.0
+ },
+ "sections": {
+  "hook": [
+   0.0,
+   2.0
+  ],
+  "van": [
+   2.0,
+   6.2
+  ],
+  "app": [
+   6.2,
+   9.0
+  ],
+  "process": [
+   9.0,
+   13.2
+  ],
+  "cta": [
+   13.2,
+   18.0
+  ]
+ },
+ "segments": [
+  {
+   "phrase": 0,
+   "file": "vo_t1",
+   "src_from": 0.067,
+   "src_to": 2.03,
+   "at": 2.073
+  },
+  {
+   "phrase": 1,
+   "file": "vo_t1",
+   "src_from": 2.347,
+   "src_to": 4.31,
+   "at": 6.407
+  },
+  {
+   "phrase": 2,
+   "file": "vo_t1",
+   "src_from": 4.3,
+   "src_to": 6.25,
+   "at": 8.973
+  }
+ ],
+ "words": [
+  {
+   "phrase": 0,
+   "w": "Sundays",
+   "start": 2.133,
+   "end": 2.626
+  },
+  {
+   "phrase": 0,
+   "w": "for",
+   "start": 2.686,
+   "end": 2.766
+  },
+  {
+   "phrase": 0,
+   "w": "whatever",
+   "start": 2.806,
+   "end": 3.066
+  },
+  {
+   "phrase": 0,
+   "w": "you",
+   "start": 3.126,
+   "end": 3.206
+  },
+  {
+   "phrase": 0,
+   "w": "had",
+   "start": 3.266,
+   "end": 3.406
+  },
+  {
+   "phrase": 0,
+   "w": "planned",
+   "start": 3.486,
+   "end": 3.886
+  },
+  {
+   "phrase": 1,
+   "w": "Open",
+   "start": 6.467,
+   "end": 6.7
+  },
+  {
+   "phrase": 1,
+   "w": "Quick",
+   "start": 6.78,
+   "end": 6.98
+  },
+  {
+   "phrase": 1,
+   "w": "Wash",
+   "start": 7.04,
+   "end": 7.34
+  },
+  {
+   "phrase": 1,
+   "w": "pick",
+   "start": 7.56,
+   "end": 7.7
+  },
+  {
+   "phrase": 1,
+   "w": "your",
+   "start": 7.74,
+   "end": 7.82
+  },
+  {
+   "phrase": 1,
+   "w": "service",
+   "start": 7.9,
+   "end": 8.3
+  },
+  {
+   "phrase": 2,
+   "w": "and",
+   "start": 9.033,
+   "end": 9.153
+  },
+  {
+   "phrase": 2,
+   "w": "we'll",
+   "start": 9.193,
+   "end": 9.333
+  },
+  {
+   "phrase": 2,
+   "w": "come",
+   "start": 9.393,
+   "end": 9.553
+  },
+  {
+   "phrase": 2,
+   "w": "to",
+   "start": 9.593,
+   "end": 9.673
+  },
+  {
+   "phrase": 2,
+   "w": "you",
+   "start": 9.753,
+   "end": 9.913
+  },
+  {
+   "phrase": 2,
+   "w": "where",
+   "start": 9.973,
+   "end": 10.113
+  },
+  {
+   "phrase": 2,
+   "w": "available",
+   "start": 10.173,
+   "end": 10.573
+  }
+ ],
+ "cue": {
+  "tap": 7.56,
+  "open": 6.467,
+  "and": 9.033
+ }
+}

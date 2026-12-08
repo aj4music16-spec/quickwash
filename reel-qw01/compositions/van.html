@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+    .tscrim { position: absolute; left: 0; top: 0; width: 1080px; height: 860px; z-index: 2;
+      background: linear-gradient(180deg, rgba(0, 0, 40, 0.52) 0%, rgba(0, 0, 40, 0.36) 45%, rgba(0, 0, 40, 0) 100%); }
+    .txt { position: absolute; z-index: 3; font-family: Poppins, sans-serif; color: #ffffff;
+      text-shadow: 0 3px 18px rgba(0, 0, 12, 0.55), 0 1px 3px rgba(0, 0, 12, 0.55); }
+    .txt span { display: block; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="van" data-width="1080" data-height="1920">
+    <!-- v1: the parked QuickWash van next to the customer's Volvo, city lot (IMG_6379 2.40 s, plates blurred) -->
+    <video id="v1" class="clip shot" src="assets/footage/v1-van-onsite.mp4" data-start="0" data-duration="2.102" data-media-start="0" data-track-index="0" muted playsinline></video>
+    <!-- v2: the Volvo blanketed in foam, QuickWash van behind (IMG_6395 0.30 s, plate blurred) -->
+    <video id="v2" class="clip shot" src="assets/footage/v2-foam-van.mp4" data-start="2.1" data-duration="2.102" data-media-start="0" data-track-index="0" muted playsinline></video>
+  </div>
+  <script>
+    (function () {
+      const F = (f) => f / 30;
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["van"] = tl;
+    })();
+  </script>
+</template>
