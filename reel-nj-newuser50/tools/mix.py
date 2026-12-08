@@ -65,7 +65,8 @@ def ramp(mask_db, ms=120):
 
 # ---- nat sound
 FOOT = {"h1": "h1-grille-van", "p1": "p1-foam-handwash", "p2": "p2-interior-door", "p3": "p3-roof-finish",
-        "v1": "v1-van-reveal", "c1": "c1-rinse-gloss", "e1": "e1-hero-van"}
+        "v1": "v1-van-reveal", "a1": "a1-rinse-blur", "e1": "e1-hero-van"}
+TRIM = {"a1": -7.0}                                      # dB: the rinse sits further back behind the app screens
 DIPS = {}                                                 # shot -> [(local from, local to)] bystander speech muted
 XF = 0.04
 nat = np.zeros((N, 2), np.float32)
@@ -75,7 +76,7 @@ for i, k in enumerate(ORDER[:-1]):
     for (da, dbb) in DIPS.get(k, []):
         g = np.ones(len(x)); a_, b_, r = int(da * SR), int(dbb * SR), int(0.08 * SR)
         g[a_:b_] = 0; g[max(0, a_ - r):a_] = np.linspace(1, 0, a_ - max(0, a_ - r)); g[b_:b_ + r] = np.linspace(0, 1, len(g[b_:b_ + r])); x *= g[:, None]
-    lv = lufs(x); gain = min(14.0, -23.0 - lv); x *= db(gain)
+    lv = lufs(x); gain = min(14.0, -23.0 - lv) + TRIM.get(k, 0.0); x *= db(gain)
     f = int(XF * SR); x[:f] *= np.linspace(0, 1, f)[:, None]; x[-f:] *= np.linspace(1, 0, f)[:, None]
     a = int(round(t0 * SR)) - (f // 2 if i else 0); a = max(0, a); n = min(len(x), N - a); nat[a:a + n] += x[:n]
     print(f"nat {k:3s} {t0:6.3f}-{t1:6.3f}  piece {lv:6.1f} LUFS  gain {gain:+5.1f} dB")
@@ -95,7 +96,15 @@ mus[:int(0.02 * SR)] *= np.linspace(0, 1, int(0.02 * SR))[:, None]
 e0 = int(MUSIC_END_BEAT * SR); tail = N - e0
 mus[e0:] *= (np.linspace(1, 0, tail) ** 2)[:, None]       # the last beat rings down to silence at the film's end
 
-mix = vo + nat + mus
+# ---- UI sounds in the app section (reel-apptech's tap / success): taps on QuickWash $99, Book This Slot, Have a Promo Code?;
+# the success chime when NEWUSER50 is applied (on "code")
+Q = C["cues"]
+SFX = [("tap", Q["package"], -22.0), ("tap", Q["tapslot"], -22.0), ("tap", Q["tappromo"], -22.0), ("success", Q["code"], -20.0)]   # peak dBFS before the master
+sfx = np.zeros((N, 2), np.float32)
+for nm, t, g in SFX:
+    x = load(f"assets/audio/sfx/{nm}.mp3"); x *= db(g) / (np.abs(x).max() + 1e-9)
+    a = int(t * SR); n = min(len(x), N - a); sfx[a:a + n] += x[:n]
+mix = vo + nat + mus + sfx
 if os.environ.get("STEMS"):
     for nm, st_ in (("vo", vo), ("nat", nat), ("mus", mus)):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", os.path.join(os.environ["STEMS"], f"{nm}.wav")], input=st_.astype(np.float32).tobytes())

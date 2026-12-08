@@ -20,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "assets", "footage"); os.makedirs(OUT, exist_ok=True)
 W, H, FPS, TAIL = 1080, 1920, 30, 0.3
 G = "eq=contrast=1.05:saturation=1.08"
+BLUR = {"a1": ",gblur=sigma=42:steps=3"}     # soft background behind the phone: no plate or detail survives at this blur
 C = json.load(open(os.path.join(HERE, "cues.json"))); CUT = C["cuts"]; ORDER = list(CUT)
 LEN = {k: CUT[ORDER[i + 1]] - CUT[k] for i, k in enumerate(ORDER[:-1])}
 LAST = ORDER[-2]
@@ -30,7 +31,7 @@ SHOTS = [
     ("p2", "p2-interior-door",   "dirty/proxy/IMG_2032.mp4",  0.00, []),
     ("p3", "p3-roof-finish",     "dirty/proxy/IMG_3734.mp4",  1.20, [(2.3, 70, 1695, 180, 170)]),    # H45-VLA
     ("v1", "v1-van-reveal",      "dirty/proxy/IMG_3730.mp4",  0.40, [(3.8, 560, 1156, 150, 112)]),   # H45-VLA (dolly)
-    ("c1", "c1-rinse-gloss",     "hp/proxy/IMG_6398.mp4",    16.20, [(17.0, 425, 1225, 210, 140)]),  # 485 7752
+    ("a1", "a1-rinse-blur",      "hp/proxy/IMG_6398.mp4",    14.00, []),   # app-section background, blurred in ffmpeg (BLUR)
     ("e1", "e1-hero-van",        "hp/proxy/IMG_6399.mp4",    15.30, [(16.5, 500, 1230, 230, 150)]),  # 485 7752
 ]
 
@@ -65,7 +66,7 @@ for sid, name, rel, a, tracks in SHOTS:
     srclen = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src], capture_output=True, text=True).stdout)
     d = min(dur + (0 if sid == LAST else TAIL), srclen - a); out = os.path.join(OUT, name + ".mp4")
     if d < dur - 1e-3: raise SystemExit(f"{sid}: source too short ({srclen} s) for {a}+{dur}")
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(a), "-t", f"{d:.3f}", "-i", src, "-vf", f"{G},fps={FPS}",
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(a), "-t", f"{d:.3f}", "-i", src, "-vf", f"{G}{BLUR.get(sid, '')},fps={FPS}",
                           "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
     frames = [f.copy() for f in np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)]
     boxes = [[] for _ in frames]

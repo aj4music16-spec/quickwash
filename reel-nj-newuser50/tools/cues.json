@@ -1,15 +1,15 @@
 {
  "fps": 30,
- "film_end": 20.6,
+ "film_end": 24.3,
  "cuts": {
   "h1": 0.0,
   "p1": 3.7666666666666666,
   "p2": 5.6,
   "p3": 7.466666666666667,
   "v1": 9.3,
-  "c1": 13.7,
-  "e1": 17.0,
-  "end": 20.6
+  "a1": 13.7,
+  "e1": 20.7,
+  "end": 24.3
  },
  "cues": {
   "half": 2.8666666666666667,
@@ -19,8 +19,17 @@
   "Every": 9.3,
   "fifty": 10.266666666666667,
   "come": 11.9,
-  "code": 14.833333333333334,
-  "Download": 17.0
+  "Just": 13.7,
+  "pick": 15.0,
+  "package": 15.333333333333334,
+  "slot": 15.866666666666667,
+  "tapslot": 16.3,
+  "and": 16.6,
+  "tappromo": 16.9,
+  "code": 17.166666666666668,
+  "New": 17.8,
+  "at": 19.433333333333334,
+  "Download": 20.7
  },
  "segments": [
   {
@@ -81,17 +90,38 @@
   },
   {
    "phrase": 8,
-   "file": "code_t1",
-   "src_from": 0.007,
-   "src_to": 3.21,
-   "at": 13.647
+   "file": "app_t1",
+   "src_from": 0.02,
+   "src_to": 0.81,
+   "at": 13.66
   },
   {
    "phrase": 9,
+   "file": "app_t1",
+   "src_from": 1.01,
+   "src_to": 1.93,
+   "at": 14.95
+  },
+  {
+   "phrase": 10,
+   "file": "app_t1",
+   "src_from": 2.12,
+   "src_to": 3.23,
+   "at": 16.56
+  },
+  {
+   "phrase": 11,
+   "file": "app_t1",
+   "src_from": 3.307,
+   "src_to": 5.97,
+   "at": 17.747
+  },
+  {
+   "phrase": 12,
    "file": "cta_t1",
    "src_from": 0.04,
    "src_to": 2.07,
-   "at": 16.94
+   "at": 20.65
   }
  ],
  "words": [
@@ -293,94 +323,129 @@
   },
   {
    "phrase": 8,
-   "take": "code_t1",
+   "take": "app_t1",
    "w": "Just",
-   "start": 13.707,
+   "start": 13.72,
    "end": 13.86
   },
   {
    "phrase": 8,
-   "take": "code_t1",
+   "take": "app_t1",
    "w": "sign",
    "start": 13.92,
    "end": 14.14
   },
   {
    "phrase": 8,
-   "take": "code_t1",
+   "take": "app_t1",
    "w": "up",
    "start": 14.2,
-   "end": 14.34
-  },
-  {
-   "phrase": 8,
-   "take": "code_t1",
-   "w": "and",
-   "start": 14.44,
-   "end": 14.56
-  },
-  {
-   "phrase": 8,
-   "take": "code_t1",
-   "w": "use",
-   "start": 14.64,
-   "end": 14.8
-  },
-  {
-   "phrase": 8,
-   "take": "code_t1",
-   "w": "code",
-   "start": 14.86,
-   "end": 15.16
-  },
-  {
-   "phrase": 8,
-   "take": "code_t1",
-   "w": "NEWUSER50",
-   "start": 15.4,
-   "end": 16.5
+   "end": 14.3
   },
   {
    "phrase": 9,
+   "take": "app_t1",
+   "w": "pick",
+   "start": 15.01,
+   "end": 15.18
+  },
+  {
+   "phrase": 9,
+   "take": "app_t1",
+   "w": "your",
+   "start": 15.2,
+   "end": 15.28
+  },
+  {
+   "phrase": 9,
+   "take": "app_t1",
+   "w": "package",
+   "start": 15.34,
+   "end": 15.72
+  },
+  {
+   "phrase": 10,
+   "take": "app_t1",
+   "w": "and",
+   "start": 16.62,
+   "end": 16.78
+  },
+  {
+   "phrase": 10,
+   "take": "app_t1",
+   "w": "use",
+   "start": 16.9,
+   "end": 17.1
+  },
+  {
+   "phrase": 10,
+   "take": "app_t1",
+   "w": "code",
+   "start": 17.18,
+   "end": 17.52
+  },
+  {
+   "phrase": 11,
+   "take": "app_t1",
+   "w": "NEWUSER50",
+   "start": 17.807,
+   "end": 19.16
+  },
+  {
+   "phrase": 11,
+   "take": "app_t1",
+   "w": "at",
+   "start": 19.44,
+   "end": 19.54
+  },
+  {
+   "phrase": 11,
+   "take": "app_t1",
+   "w": "checkout",
+   "start": 19.6,
+   "end": 20.06
+  },
+  {
+   "phrase": 12,
    "take": "cta_t1",
    "w": "Download",
-   "start": 17.0,
-   "end": 17.34
+   "start": 20.71,
+   "end": 21.05
   },
   {
-   "phrase": 9,
+   "phrase": 12,
    "take": "cta_t1",
    "w": "the",
-   "start": 17.38,
-   "end": 17.44
+   "start": 21.09,
+   "end": 21.15
   },
   {
-   "phrase": 9,
+   "phrase": 12,
    "take": "cta_t1",
    "w": "Quick",
-   "start": 17.5,
-   "end": 17.68
+   "start": 21.21,
+   "end": 21.39
   },
   {
-   "phrase": 9,
+   "phrase": 12,
    "take": "cta_t1",
    "w": "Wash",
-   "start": 17.74,
-   "end": 17.96
+   "start": 21.45,
+   "end": 21.67
   },
   {
-   "phrase": 9,
+   "phrase": 12,
    "take": "cta_t1",
    "w": "app",
-   "start": 18.1,
-   "end": 18.28
+   "start": 21.81,
+   "end": 21.99
   },
   {
-   "phrase": 9,
+   "phrase": 12,
    "take": "cta_t1",
    "w": "today",
-   "start": 18.32,
-   "end": 18.62
+   "start": 22.03,
+   "end": 22.33
   }
  ]
 }

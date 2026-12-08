@@ -18,14 +18,18 @@ def onset(keys, after):
         if s >= after - 0.4 and any(t.startswith(k) for k in keys): return s
     return None
 # event: (label, planned film time, spoken keys, screen box in 108x192 units (x0, y0, x1, y1) or None for a cut)
-EV = [("cut p1 + row QuickWash", C["cues"]["Quick"], ["quick"], (7, 95, 93, 107)),
+EV = [("cut p1 + row QuickWash", C["cues"]["Quick"], ["quick", "kwik"], (7, 95, 93, 107)),
       ("cut p2 + row Detail", C["cues"]["Detail"], ["detail"], (7, 107, 93, 120)),
       ("cut p3 + row Full Detail", C["cues"]["Full"], ["full"], (7, 120, 93, 132)),
       ("cut v1 + 'Every package'", C["cues"]["Every"], ["every"], None),
       ("'50% OFF'", C["cues"]["fifty"], ["50", "fifty"], (6, 29, 80, 47)),
       ("'We come to you.' pill", C["cues"]["come"], ["we"], (7, 49, 60, 57)),
-      ("cut c1", C["cuts"]["c1"], ["just"], None),
-      ("NEWUSER50 ticket", C["cues"]["code"], ["code"], (8, 21, 92, 55)),
+      ("cut a1 + 'Sign up.' + list", C["cues"]["Just"], ["just"], None),
+      ("'Pick your package.'", C["cues"]["pick"], ["pick"], (7, 16, 95, 26)),
+      ("tap QuickWash row", C["cues"]["package"], ["package"], (10, 30, 90, 50)),
+      ("chip ring + 'Use code'", C["cues"]["code"], ["code"], (7, 16, 95, 26)),
+      ("'$49.50' callout", C["cues"]["New"], ["new", "newuser"], (53, 48, 75, 62)),
+      ("magnified discount card", C["cues"]["at"], ["at"], (6, 119, 93, 133)),
       ("cut e1 + end card", C["cues"]["Download"], ["download"], None)]
 print("\nevent                        planned  found  | spoken   diff(f)")
 for lab, t, keys, box in EV:

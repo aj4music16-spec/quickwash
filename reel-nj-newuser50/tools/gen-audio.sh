@@ -2,7 +2,7 @@
 # ElevenLabs audio for reel-nj-newuser50 (the proxy injects the API key: no auth header; one request at a time;
 # mp3_44100_128; on HTTP 429 wait 20 s and retry). Credit budget: one line per section, <= 2 takes per line; no music
 # generation (reel-orlando's bed is reused).
-# Usage: tools/gen-audio.sh vo <line 1-4> <take>    -> assets/audio/vo/<hook|packages|code|cta>_t<take>.mp3 (+ .json alignment, .cost)
+# Usage: tools/gen-audio.sh vo <line 1-4> <take>    -> assets/audio/vo/<hook|packages|app|cta>_t<take>.mp3 (+ .json alignment, .cost)
 #        tools/gen-audio.sh stt <path-without-ext> [ext]  -> <path>.words.json (Scribe word timings)
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -10,7 +10,7 @@ A=assets/audio; API=https://api.elevenlabs.io/v1; VID=TX3LPaxmHKxFdv7VOQHJ   # L
 LINES=(
   "[excited] New Jersey! New to QuickWash? Your first one's half off."
   "[cheerful] The QuickWash. The Detail. The Full Detail. Every package, fifty percent off. And we come to you."
-  "Just sign up and use code New User Fifty."
+  "Just sign up, pick your package, and use code New User Fifty at checkout."
   "[cheerful] Download the QuickWash app today."
 )
 post() { # out-file url body  -> echoes the HTTP code; retries on 429
@@ -24,7 +24,7 @@ post() { # out-file url body  -> echoes the HTTP code; retries on 429
 }
 case "$1" in
   vo)
-    N=(x hook packages code cta); f=$A/vo/${N[$2]}_t$3; [ -s "$f.mp3" ] && { echo "exists $f"; exit 0; }
+    N=(x hook packages app cta); f=$A/vo/${N[$2]}_t$3; [ -s "$f.mp3" ] && { echo "exists $f"; exit 0; }
     txt="${LINES[$(($2-1))]}"
     body=$(python3 -I -c 'import json,sys; print(json.dumps({"text": sys.argv[1], "model_id": "eleven_v3", "voice_settings": {"stability": 0.5}}))' "$txt")
     code=$(post "$f.resp" "$API/text-to-speech/$VID/with-timestamps?output_format=mp3_44100_128" "$body")

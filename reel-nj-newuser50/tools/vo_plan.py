@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(HERE, "..", 
 FPS = 30
 fl = lambda t: int(t * FPS + 1e-6) / FPS              # frame that contains t
 END_HOLD = 3.6                                        # film end = "Download" onset + this (end card fully up >= 2.5 s)
-TAKES = {"hook": "hook_t1", "pk": "packages_t1", "code": "code_t1", "cta": "cta_t1"}
+TAKES = {"hook": "hook_t1", "pk": "packages_t1", "app": "app_t1", "cta": "cta_t1"}
 # phrases: (take, first word idx, last word idx, anchor); anchor = film time of the first word's onset, or ("gap", add)
 PHRASES = [
     ("hook_t1",     0, 1, 0.13),            # New Jersey!
@@ -23,8 +23,11 @@ PHRASES = [
     ("packages_t1", 8, 11, ("gap", 0.22)),  # Every package, fifty percent off.   (shot 5, van, on "Every")
     ("packages_t1", 12, 13, ("gap", -0.12)),# And we
     ("packages_t1", 14, 16, ("gap", -0.12)),# come to you.
-    ("code_t1",     0, 6, ("gap", 0.45)),   # Just sign up and use code New User Fifty.   (shot 6; code chip on "code")
-    ("cta_t1",      0, 5, ("gap", 0.40)),   # Download the QuickWash app today.           (end card on "Download")
+    ("app_t1",      0, 2, ("gap", 0.45)),   # Just sign up,              (the app section: service list)
+    ("app_t1",      3, 5, ("gap", 0.30)),   # pick your package,         (tap QuickWash $99)
+    ("app_t1",      6, 8, ("gap", 0.50)),   # and use code               (time slot, then checkout; the NEWUSER50 checkout on "code")
+    ("app_t1",      9, 11, ("gap", 0.0)),   # New User Fifty at checkout.   ("$99 -> $49.50" on "New")
+    ("cta_t1",      0, 5, ("gap", 0.55)),   # Download the QuickWash app today.           (end card on "Download")
 ]
 
 def envelope(take):
@@ -73,7 +76,7 @@ for n, (take, a, z, anchor) in enumerate(PHRASES):
 def W(word, phrase):
     return next(w["start"] for w in wordt if w["phrase"] == phrase and w["w"].lower().startswith(word.lower()))
 
-FILM = round(fl(W("Download", 9)) + END_HOLD, 4)
+FILM = round(fl(W("Download", 12)) + END_HOLD, 4)
 cue = {   # graphic cues (film time, frame-snapped)
     "half":     fl(W("half", 1)),       # hook: "50% OFF" punches on "half off"
     "Quick":    fl(W("quick", 2)),      # row 1 "QuickWash $99 -> $49.50"
@@ -82,13 +85,22 @@ cue = {   # graphic cues (film time, frame-snapped)
     "Every":    fl(W("Every", 5)),      # cut to the van + "Every package"
     "fifty":    fl(W("50", 5)),         # "50% OFF" lands (Scribe writes "fifty percent" as "50%")
     "come":     fl(W("we", 6)),         # "We come to you." (on "we")
-    "code":     fl(W("code", 8)),       # the NEWUSER50 ticket
-    "Download": fl(W("Download", 9)),   # end card CTA
+    "Just":     fl(W("Just", 8)),       # app section: service list card
+    "pick":     fl(W("pick", 9)),       # headline "Pick your package."
+    "package":  fl(W("package", 9)),    # tap on QuickWash $99
+    "slot":     fl(W("package", 9) + 0.55),   # the phone with the time-slot sheet
+    "tapslot":  fl(W("and", 10) - 0.30),  # tap on Book This Slot
+    "and":      fl(W("and", 10)),       # checkout before the promo code
+    "tappromo": fl(W("use", 10)),       # tap on "Have a Promo Code?"
+    "code":     fl(W("code", 10)),      # checkout with the NEWUSER50 chip applied
+    "New":      fl(W("NEWUSER50", 11)), # "$99 -> $49.50" + code ticket
+    "at":       fl(W("at", 11)),        # magnified Discount / Subtotal lines
+    "Download": fl(W("Download", 12)),   # end card CTA
 }
 cuts = {   # film time of each shot's first frame
     "h1": 0.0,
     "p1": cue["Quick"], "p2": cue["Detail"], "p3": cue["Full"], "v1": cue["Every"],
-    "c1": fl(W("Just", 8)),             # the code shot on "Just sign up"
+    "a1": fl(W("Just", 8)),             # the app section on "Just sign up"
     "e1": cue["Download"],
     "end": FILM,
 }
