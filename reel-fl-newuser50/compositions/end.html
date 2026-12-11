@@ -1,0 +1,80 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+    /* legibility without slabs: gentle navy gradient scrims over the footage + a soft text shadow */
+    .tscrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1000px; z-index: 2;
+      background: linear-gradient(180deg, rgba(0, 0, 40, 0.62) 0%, rgba(0, 0, 40, 0.42) 50%, rgba(0, 0, 40, 0) 100%); }
+    .bscrim { position: absolute; left: 0; top: 760px; width: 1080px; height: 1160px; z-index: 2;
+      background: linear-gradient(180deg, rgba(0, 0, 40, 0) 0%, rgba(0, 0, 40, 0.5) 22%, rgba(0, 0, 40, 0.66) 50%, rgba(0, 0, 40, 0.6) 100%); }
+    .txt { position: absolute; z-index: 3; font-family: Poppins, sans-serif; color: #ffffff;
+      text-shadow: 0 3px 18px rgba(0, 0, 20, 0.55), 0 1px 2px rgba(0, 0, 20, 0.5); }
+    .txt span { display: block; white-space: nowrap; }
+    .chip { position: absolute; z-index: 3; height: 68px; padding: 0 28px 0 22px; display: flex; align-items: center; gap: 12px;
+      border-radius: 34px; background: #e85d00; color: #ffffff; font-family: Poppins, sans-serif; font-weight: 700;
+      font-size: 36px; line-height: 1; letter-spacing: 0.01em; white-space: nowrap; box-shadow: 0 6px 24px rgba(0, 0, 30, 0.3); }
+    .chip svg { width: 28px; height: 37px; display: block; flex: none; }
+    /* coupon: white ticket, half-circle notches cut left and right, dashed inner rule */
+    .tk { position: absolute; z-index: 3; background: #ffffff; border-radius: 28px; font-family: Poppins, sans-serif; text-align: center;
+      -webkit-mask: radial-gradient(circle at 0 50%, transparent 26px, #000 27px) left / 51% 100% no-repeat,
+                    radial-gradient(circle at 100% 50%, transparent 26px, #000 27px) right / 51% 100% no-repeat;
+      mask: radial-gradient(circle at 0 50%, transparent 26px, #000 27px) left / 51% 100% no-repeat,
+            radial-gradient(circle at 100% 50%, transparent 26px, #000 27px) right / 51% 100% no-repeat; }
+    .tk-wrap { position: absolute; z-index: 3; filter: drop-shadow(0 10px 28px rgba(0, 0, 30, 0.45)); }
+    .tk-in { position: absolute; inset: 14px 40px; border: 3px dashed rgba(0, 0, 153, 0.28); border-radius: 18px; }
+    #en-scrim { position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(180deg, rgba(0, 0, 112, 0.9) 0%, rgba(0, 0, 100, 0.84) 50%, rgba(0, 4, 90, 0.66) 72%, rgba(0, 4, 70, 0.4) 100%); }
+    #en-h { left: 60px; width: 870px; top: 186px; text-align: center; font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; }
+    #en-h .a { font-size: 64px; }
+    #en-h .b { font-size: 98px; color: var(--accent, #ff6600); letter-spacing: -0.03em; }
+    /* the real App Store listing header (crop: icon, title, publisher, Open, 13 ratings 5.0, age, category) */
+    #en-store { position: absolute; left: 165px; top: 452px; width: 660px; height: 442px; z-index: 3; border-radius: 32px; overflow: hidden; background: #000;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.16), 0 30px 60px rgba(0, 0, 30, 0.5); }
+    #en-store img { width: 660px; height: 442px; display: block; }
+    #en-badges { position: absolute; left: 60px; width: 870px; top: 924px; z-index: 3; display: flex; justify-content: center; align-items: center; gap: 26px; }
+    #en-badges img { height: 88px; width: auto; display: block; }
+    #en-wrap { left: 105px; top: 1042px; width: 780px; height: 120px; }
+    #en-tk { left: 0; top: 0; width: 780px; height: 120px; display: flex; align-items: center; justify-content: center; gap: 26px;
+      -webkit-mask: radial-gradient(circle at 0 50%, transparent 18px, #000 19px) left / 51% 100% no-repeat,
+                    radial-gradient(circle at 100% 50%, transparent 18px, #000 19px) right / 51% 100% no-repeat;
+      mask: radial-gradient(circle at 0 50%, transparent 18px, #000 19px) left / 51% 100% no-repeat,
+            radial-gradient(circle at 100% 50%, transparent 18px, #000 19px) right / 51% 100% no-repeat; }
+    #en-tk .tk-in { inset: 10px 28px; border-radius: 14px; }
+    #en-code { position: relative; color: var(--navy, #000099); font-weight: 700; font-size: 58px; line-height: 1; letter-spacing: 0.04em; }
+    #en-off { position: relative; color: #e85d00; font-weight: 700; font-size: 30px; line-height: 1.08; text-align: left; }
+    #en-off span { display: block; white-space: nowrap; }
+    #en-fine { left: 60px; width: 870px; top: 1190px; text-align: center; font-weight: 600; font-size: 34px; line-height: 1; color: rgba(255, 255, 255, 0.9); }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+    <!-- e1: the clean wet Volvo front, QuickWash van behind (IMG_6399 15.30 s, plate blurred) -->
+    <video id="e1" class="clip shot" src="assets/footage/e1-hero-van.mp4" data-start="0" data-duration="3.602" data-media-start="0" data-track-index="0" muted playsinline></video>
+    <div id="en-scrimclip" class="clip" data-start="0" data-duration="3.602" data-track-index="1" style="position: absolute; inset: 0" data-layout-ignore><div id="en-scrim"></div></div>
+    <div id="en-h" class="clip txt" data-start="0" data-duration="3.602" data-track-index="2"><span class="a">Download the</span><span class="b">QuickWash app</span><span class="a">today.</span></div>
+    <div id="en-storeclip" class="clip" data-start="0" data-duration="3.602" data-track-index="3" style="position: absolute; inset: 0" data-layout-ignore>
+      <div id="en-store"><img src="assets/app/appstore-header.png" alt="App Store: QuickWash: On-Demand CarWash, Quickwash Technologies, Inc. 13 ratings, 5.0 stars, 4+, Lifestyle" /></div>
+    </div>
+    <div id="en-badges" class="clip" data-start="0" data-duration="3.602" data-track-index="4">
+      <img id="en-ios" src="assets/app/app-store-badge.svg" alt="Download on the App Store" />
+      <img id="en-and" src="assets/app/google-play-badge.svg" alt="Get it on Google Play" />
+    </div>
+    <div id="en-wrap" class="clip tk-wrap" data-start="0" data-duration="3.602" data-track-index="5">
+      <div id="en-tk" class="tk"><div class="tk-in"></div><div id="en-code">NEWUSER50</div><div id="en-off"><span>50% off</span><span>every package</span></div></div>
+    </div>
+    <div id="en-fine" class="clip txt" data-start="0" data-duration="3.602" data-track-index="6"><span>New users only.</span></div>
+  </div>
+  <script>
+    (function () {
+      const F = (f) => f / 30;
+      const tl = gsap.timeline({ paused: true });
+      // the card starts on "Download" (film 20.767): scrim + headline on frame 0, store card, badges, code and fine print by frame 9
+      tl.fromTo("#en-scrim", { opacity: 0 }, { opacity: 1, duration: F(5), ease: "power2.out" }, 0);
+      tl.fromTo("#en-h > span", { y: 30 }, { y: 0, duration: F(7), ease: "power4.out", stagger: F(1) }, 0);
+      tl.fromTo("#en-store", { scale: 0.88, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: F(10), ease: "back.out(1.6)" }, F(2));
+      tl.fromTo(["#en-ios", "#en-and"], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: F(7), ease: "power4.out", stagger: F(2) }, F(4));
+      tl.fromTo("#en-wrap", { opacity: 0, scale: 0.88, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: F(9), ease: "back.out(1.8)" }, F(6));
+      tl.fromTo("#en-fine", { opacity: 0 }, { opacity: 1, duration: F(5), ease: "power1.out" }, F(8));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

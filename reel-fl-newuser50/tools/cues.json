@@ -1,0 +1,444 @@
+{
+ "fps": 30,
+ "film_end": 24.3667,
+ "cuts": {
+  "h1": 0.0,
+  "p1": 3.8333333333333335,
+  "p2": 5.666666666666667,
+  "p3": 7.533333333333333,
+  "v1": 9.366666666666667,
+  "a1": 13.766666666666667,
+  "e1": 20.766666666666666,
+  "end": 24.3667
+ },
+ "cues": {
+  "half": 2.8,
+  "Quick": 3.8333333333333335,
+  "Detail": 5.666666666666667,
+  "Full": 7.533333333333333,
+  "Every": 9.366666666666667,
+  "fifty": 10.333333333333334,
+  "come": 11.966666666666667,
+  "Just": 13.766666666666667,
+  "pick": 15.066666666666666,
+  "package": 15.4,
+  "slot": 15.933333333333334,
+  "tapslot": 16.366666666666667,
+  "and": 16.666666666666668,
+  "tappromo": 16.966666666666665,
+  "code": 17.233333333333334,
+  "New": 17.866666666666667,
+  "at": 19.5,
+  "Download": 20.766666666666666
+ },
+ "segments": [
+  {
+   "phrase": 0,
+   "file": "hook_t1",
+   "src_from": 0.09,
+   "src_to": 1.03,
+   "at": 0.07
+  },
+  {
+   "phrase": 1,
+   "file": "hook_t1",
+   "src_from": 1.34,
+   "src_to": 3.897,
+   "at": 1.07
+  },
+  {
+   "phrase": 2,
+   "file": "packages_t1",
+   "src_from": 0.09,
+   "src_to": 1.09,
+   "at": 3.627
+  },
+  {
+   "phrase": 3,
+   "file": "packages_t1",
+   "src_from": 1.39,
+   "src_to": 2.29,
+   "at": 5.447
+  },
+  {
+   "phrase": 4,
+   "file": "packages_t1",
+   "src_from": 2.647,
+   "src_to": 4.11,
+   "at": 7.223
+  },
+  {
+   "phrase": 5,
+   "file": "packages_t1",
+   "src_from": 4.527,
+   "src_to": 6.59,
+   "at": 9.323
+  },
+  {
+   "phrase": 6,
+   "file": "packages_t1",
+   "src_from": 6.887,
+   "src_to": 7.71,
+   "at": 11.563
+  },
+  {
+   "phrase": 7,
+   "file": "packages_t1",
+   "src_from": 7.927,
+   "src_to": 9.05,
+   "at": 12.483
+  },
+  {
+   "phrase": 8,
+   "file": "app_t1",
+   "src_from": 0.02,
+   "src_to": 0.81,
+   "at": 13.727
+  },
+  {
+   "phrase": 9,
+   "file": "app_t1",
+   "src_from": 1.01,
+   "src_to": 1.93,
+   "at": 15.017
+  },
+  {
+   "phrase": 10,
+   "file": "app_t1",
+   "src_from": 2.12,
+   "src_to": 3.23,
+   "at": 16.627
+  },
+  {
+   "phrase": 11,
+   "file": "app_t1",
+   "src_from": 3.307,
+   "src_to": 5.97,
+   "at": 17.813
+  },
+  {
+   "phrase": 12,
+   "file": "cta_t1",
+   "src_from": 0.04,
+   "src_to": 2.07,
+   "at": 20.717
+  }
+ ],
+ "words": [
+  {
+   "phrase": 0,
+   "take": "hook_t1",
+   "w": "Florida",
+   "start": 0.13,
+   "end": 0.86
+  },
+  {
+   "phrase": 1,
+   "take": "hook_t1",
+   "w": "New",
+   "start": 1.13,
+   "end": 1.27
+  },
+  {
+   "phrase": 1,
+   "take": "hook_t1",
+   "w": "to",
+   "start": 1.29,
+   "end": 1.35
+  },
+  {
+   "phrase": 1,
+   "take": "hook_t1",
+   "w": "Quick",
+   "start": 1.41,
+   "end": 1.59
+  },
+  {
+   "phrase": 1,
+   "take": "hook_t1",
+   "w": "Wash",
+   "start": 1.65,
+   "end": 1.93
+  },
+  {
+   "phrase": 1,
+   "take": "hook_t1",
+   "w": "Your",
+   "start": 2.15,
+   "end": 2.23
+  },
+  {
+   "phrase": 1,
+   "take": "hook_t1",
+   "w": "first",
+   "start": 2.29,
+   "end": 2.51
+  },
+  {
+   "phrase": 1,
+   "take": "hook_t1",
+   "w": "one's",
+   "start": 2.57,
+   "end": 2.77
+  },
+  {
+   "phrase": 1,
+   "take": "hook_t1",
+   "w": "half",
+   "start": 2.83,
+   "end": 3.07
+  },
+  {
+   "phrase": 1,
+   "take": "hook_t1",
+   "w": "off",
+   "start": 3.17,
+   "end": 3.45
+  },
+  {
+   "phrase": 2,
+   "take": "packages_t1",
+   "w": "The",
+   "start": 3.687,
+   "end": 3.777
+  },
+  {
+   "phrase": 2,
+   "take": "packages_t1",
+   "w": "quick",
+   "start": 3.837,
+   "end": 4.037
+  },
+  {
+   "phrase": 2,
+   "take": "packages_t1",
+   "w": "wash",
+   "start": 4.097,
+   "end": 4.477
+  },
+  {
+   "phrase": 3,
+   "take": "packages_t1",
+   "w": "the",
+   "start": 5.507,
+   "end": 5.637
+  },
+  {
+   "phrase": 3,
+   "take": "packages_t1",
+   "w": "detail",
+   "start": 5.677,
+   "end": 6.197
+  },
+  {
+   "phrase": 4,
+   "take": "packages_t1",
+   "w": "the",
+   "start": 7.283,
+   "end": 7.397
+  },
+  {
+   "phrase": 4,
+   "take": "packages_t1",
+   "w": "full",
+   "start": 7.557,
+   "end": 7.917
+  },
+  {
+   "phrase": 4,
+   "take": "packages_t1",
+   "w": "detail",
+   "start": 8.017,
+   "end": 8.537
+  },
+  {
+   "phrase": 5,
+   "take": "packages_t1",
+   "w": "Every",
+   "start": 9.383,
+   "end": 9.597
+  },
+  {
+   "phrase": 5,
+   "take": "packages_t1",
+   "w": "package",
+   "start": 9.677,
+   "end": 10.117
+  },
+  {
+   "phrase": 5,
+   "take": "packages_t1",
+   "w": "50",
+   "start": 10.337,
+   "end": 10.937
+  },
+  {
+   "phrase": 5,
+   "take": "packages_t1",
+   "w": "off",
+   "start": 11.017,
+   "end": 11.237
+  },
+  {
+   "phrase": 6,
+   "take": "packages_t1",
+   "w": "and",
+   "start": 11.623,
+   "end": 11.817
+  },
+  {
+   "phrase": 6,
+   "take": "packages_t1",
+   "w": "we",
+   "start": 11.977,
+   "end": 12.237
+  },
+  {
+   "phrase": 7,
+   "take": "packages_t1",
+   "w": "come",
+   "start": 12.543,
+   "end": 12.777
+  },
+  {
+   "phrase": 7,
+   "take": "packages_t1",
+   "w": "to",
+   "start": 12.837,
+   "end": 12.937
+  },
+  {
+   "phrase": 7,
+   "take": "packages_t1",
+   "w": "you",
+   "start": 13.037,
+   "end": 13.257
+  },
+  {
+   "phrase": 8,
+   "take": "app_t1",
+   "w": "Just",
+   "start": 13.787,
+   "end": 13.927
+  },
+  {
+   "phrase": 8,
+   "take": "app_t1",
+   "w": "sign",
+   "start": 13.987,
+   "end": 14.207
+  },
+  {
+   "phrase": 8,
+   "take": "app_t1",
+   "w": "up",
+   "start": 14.267,
+   "end": 14.367
+  },
+  {
+   "phrase": 9,
+   "take": "app_t1",
+   "w": "pick",
+   "start": 15.077,
+   "end": 15.247
+  },
+  {
+   "phrase": 9,
+   "take": "app_t1",
+   "w": "your",
+   "start": 15.267,
+   "end": 15.347
+  },
+  {
+   "phrase": 9,
+   "take": "app_t1",
+   "w": "package",
+   "start": 15.407,
+   "end": 15.787
+  },
+  {
+   "phrase": 10,
+   "take": "app_t1",
+   "w": "and",
+   "start": 16.687,
+   "end": 16.847
+  },
+  {
+   "phrase": 10,
+   "take": "app_t1",
+   "w": "use",
+   "start": 16.967,
+   "end": 17.167
+  },
+  {
+   "phrase": 10,
+   "take": "app_t1",
+   "w": "code",
+   "start": 17.247,
+   "end": 17.587
+  },
+  {
+   "phrase": 11,
+   "take": "app_t1",
+   "w": "NEWUSER50",
+   "start": 17.873,
+   "end": 19.227
+  },
+  {
+   "phrase": 11,
+   "take": "app_t1",
+   "w": "at",
+   "start": 19.507,
+   "end": 19.607
+  },
+  {
+   "phrase": 11,
+   "take": "app_t1",
+   "w": "checkout",
+   "start": 19.667,
+   "end": 20.127
+  },
+  {
+   "phrase": 12,
+   "take": "cta_t1",
+   "w": "Download",
+   "start": 20.777,
+   "end": 21.117
+  },
+  {
+   "phrase": 12,
+   "take": "cta_t1",
+   "w": "the",
+   "start": 21.157,
+   "end": 21.217
+  },
+  {
+   "phrase": 12,
+   "take": "cta_t1",
+   "w": "Quick",
+   "start": 21.277,
+   "end": 21.457
+  },
+  {
+   "phrase": 12,
+   "take": "cta_t1",
+   "w": "Wash",
+   "start": 21.517,
+   "end": 21.737
+  },
+  {
+   "phrase": 12,
+   "take": "cta_t1",
+   "w": "app",
+   "start": 21.877,
+   "end": 22.057
+  },
+  {
+   "phrase": 12,
+   "take": "cta_t1",
+   "w": "today",
+   "start": 22.097,
+   "end": 22.397
+  }
+ ]
+}
