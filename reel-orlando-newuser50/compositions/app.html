@@ -1,0 +1,158 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+    /* legibility without slabs: gentle navy gradient scrims over the footage + a soft text shadow */
+    .tscrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1000px; z-index: 2;
+      background: linear-gradient(180deg, rgba(0, 0, 40, 0.62) 0%, rgba(0, 0, 40, 0.42) 50%, rgba(0, 0, 40, 0) 100%); }
+    .bscrim { position: absolute; left: 0; top: 760px; width: 1080px; height: 1160px; z-index: 2;
+      background: linear-gradient(180deg, rgba(0, 0, 40, 0) 0%, rgba(0, 0, 40, 0.5) 22%, rgba(0, 0, 40, 0.66) 50%, rgba(0, 0, 40, 0.6) 100%); }
+    .txt { position: absolute; z-index: 3; font-family: Poppins, sans-serif; color: #ffffff;
+      text-shadow: 0 3px 18px rgba(0, 0, 20, 0.55), 0 1px 2px rgba(0, 0, 20, 0.5); }
+    .txt span { display: block; white-space: nowrap; }
+    .chip { position: absolute; z-index: 3; height: 68px; padding: 0 28px 0 22px; display: flex; align-items: center; gap: 12px;
+      border-radius: 34px; background: #e85d00; color: #ffffff; font-family: Poppins, sans-serif; font-weight: 700;
+      font-size: 36px; line-height: 1; letter-spacing: 0.01em; white-space: nowrap; box-shadow: 0 6px 24px rgba(0, 0, 30, 0.3); }
+    .chip svg { width: 28px; height: 37px; display: block; flex: none; }
+    /* coupon: white ticket, half-circle notches cut left and right, dashed inner rule */
+    .tk { position: absolute; z-index: 3; background: #ffffff; border-radius: 28px; font-family: Poppins, sans-serif; text-align: center;
+      -webkit-mask: radial-gradient(circle at 0 50%, transparent 26px, #000 27px) left / 51% 100% no-repeat,
+                    radial-gradient(circle at 100% 50%, transparent 26px, #000 27px) right / 51% 100% no-repeat;
+      mask: radial-gradient(circle at 0 50%, transparent 26px, #000 27px) left / 51% 100% no-repeat,
+            radial-gradient(circle at 100% 50%, transparent 26px, #000 27px) right / 51% 100% no-repeat; }
+    .tk-wrap { position: absolute; z-index: 3; filter: drop-shadow(0 10px 28px rgba(0, 0, 30, 0.45)); }
+    .tk-in { position: absolute; inset: 14px 40px; border: 3px dashed rgba(0, 0, 153, 0.28); border-radius: 18px; }
+    #ap-tint { position: absolute; inset: 0; z-index: 2;
+      background: radial-gradient(circle at 80% 30%, rgba(255, 102, 0, 0.22) 0%, rgba(255, 102, 0, 0) 40%),
+                  linear-gradient(180deg, rgba(0, 0, 70, 0.78) 0%, rgba(0, 0, 90, 0.66) 50%, rgba(0, 0, 60, 0.8) 100%); }
+    .aph { left: 72px; top: 178px; font-weight: 700; font-size: 66px; line-height: 1; letter-spacing: -0.02em; opacity: 0; }
+    .aph b { color: var(--accent, #ff6600); font-weight: 700; }
+    /* step 1: the real "Select a service" block of the home screen (cropped: no name, QuickBucks or address) */
+    #ap-card { position: absolute; left: 105px; top: 300px; width: 800px; height: 582px; z-index: 4; border-radius: 34px; overflow: hidden; background: #ffffff;
+      box-shadow: 0 40px 80px rgba(0, 0, 40, 0.45); }
+    #ap-card img { width: 800px; height: 582px; display: block; }
+    #ap-card-hl { position: absolute; left: 31px; top: 62px; width: 738px; height: 157px; border-radius: 28px; border: 6px solid var(--accent, #ff6600);
+      box-shadow: 0 0 26px rgba(255, 102, 0, 0.55); opacity: 0; }
+    /* steps 2-4: the phone. Clean drawn bezel; screen 420x862 */
+    #ap-phone { position: absolute; left: 64px; top: 290px; width: 448px; height: 890px; z-index: 3; padding: 14px; border-radius: 70px;
+      background: linear-gradient(160deg, #2a2d35 0%, #0c0d10 60%); opacity: 0;
+      box-shadow: 0 0 0 3px #d4d1ca, 0 0 0 5px #eceae5, 0 60px 110px -30px rgba(0, 0, 30, 0.6), 0 20px 44px rgba(0, 0, 30, 0.35); }
+    #ap-screen { position: relative; width: 420px; height: 862px; border-radius: 56px; overflow: hidden; background: #ffffff; }
+    #ap-ui { position: absolute; left: 0; top: 0; width: 1320px; height: 2708px; transform: scale(0.318182); transform-origin: 0 0; }
+    #ap-ui > img { position: absolute; left: 0; top: 0; width: 1320px; height: 2708px; display: block; }
+    #ap-s-check, #ap-s-promo { opacity: 0; }
+    #ap-island { position: absolute; left: 150px; top: 12px; width: 120px; height: 34px; border-radius: 17px; background: #050507; }
+    .hl { position: absolute; opacity: 0; }
+    #ap-hl-chip { left: 44px; top: 1458px; width: 508px; height: 116px; border-radius: 58px; box-shadow: 0 0 0 14px rgba(255, 102, 0, 0.55), 0 0 70px 24px rgba(255, 102, 0, 0.45); }
+    #ap-hl-lines { left: 14px; top: 1828px; width: 1292px; height: 176px; border-radius: 30px; border: 12px solid var(--accent, #ff6600); background: rgba(255, 102, 0, 0.1); }
+    .tap { position: absolute; width: 230px; height: 230px; margin: -115px 0 0 -115px; opacity: 0; }
+    .tap b { position: absolute; inset: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.6); border: 9px solid rgba(0, 0, 153, 0.75); box-shadow: 0 10px 30px rgba(0, 0, 60, 0.3); }
+    .tap s { position: absolute; inset: 0; border-radius: 50%; border: 9px solid var(--accent, #ff6600); }
+    #ap-tap1 { width: 110px; height: 110px; margin: -55px 0 0 -55px; }
+    #ap-tap1 b { inset: 18px; border-width: 5px; }
+    #ap-tap1 s { border-width: 5px; }
+    /* right column: the price callout */
+    #ap-old { left: 544px; top: 404px; font-weight: 600; font-size: 66px; line-height: 1; color: rgba(255, 255, 255, 0.85); opacity: 0; }
+    #ap-old span { position: relative; display: inline-block; }
+    #ap-strike { position: absolute; left: -8px; right: -8px; top: 50%; height: 8px; margin-top: -4px; border-radius: 4px; background: var(--accent, #ff6600);
+      transform-origin: 0 50%; transform: rotate(-12deg) scaleX(0); }
+    #ap-new { left: 538px; top: 490px; color: var(--accent, #ff6600); font-weight: 700; font-size: 104px; line-height: 1; letter-spacing: -0.03em; opacity: 0;
+      text-shadow: 0 6px 30px rgba(0, 0, 20, 0.5); }
+    #ap-with { left: 546px; top: 622px; font-weight: 600; font-size: 38px; line-height: 1; opacity: 0; }
+    #ap-tkw { left: 540px; top: 676px; width: 390px; height: 96px; opacity: 0; }
+    #ap-tk { left: 0; top: 0; width: 390px; height: 96px; display: flex; align-items: center; justify-content: center;
+      -webkit-mask: radial-gradient(circle at 0 50%, transparent 15px, #000 16px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 15px, #000 16px) right / 51% 100% no-repeat;
+      mask: radial-gradient(circle at 0 50%, transparent 15px, #000 16px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 15px, #000 16px) right / 51% 100% no-repeat; }
+    #ap-tk .tk-in { inset: 9px 24px; border-radius: 12px; }
+    #ap-tk b { position: relative; color: var(--navy, #000099); font-weight: 700; font-size: 50px; line-height: 1; letter-spacing: 0.04em; }
+    #ap-tax { left: 546px; top: 796px; font-weight: 600; font-size: 34px; line-height: 1; color: rgba(255, 255, 255, 0.88); opacity: 0; }
+    /* magnified real lines from the promo checkout */
+    #ap-mag { position: absolute; left: 64px; top: 1196px; width: 866px; height: 128px; z-index: 4; border-radius: 24px; background: #ffffff; overflow: hidden;
+      box-shadow: 0 0 0 5px var(--accent, #ff6600), 0 24px 50px rgba(0, 0, 30, 0.45); opacity: 0; }
+    #ap-mag img { position: absolute; left: 12px; top: 11px; width: 842px; height: 105px; display: block; }
+  </style>
+  <div id="root" data-composition-id="app" data-width="1080" data-height="1920">
+    <!-- a1: app-section background: the rinse (IMG_6398 14.00 s), heavily blurred in ffmpeg, under a navy tint -->
+    <video id="a1" class="clip shot" src="assets/footage/a1-rinse-blur.mp4" data-start="0" data-duration="7.002" data-media-start="0" data-track-index="0" muted playsinline></video>
+    <div id="ap-tintclip" class="clip" data-start="0" data-duration="7.002" data-track-index="1" style="position: absolute; inset: 0" data-layout-ignore><div id="ap-tint"></div></div>
+    <div id="ap-h1" class="clip txt aph" data-start="0" data-duration="7.002" data-track-index="2"><span>Sign up.</span></div>
+    <div id="ap-h2" class="clip txt aph" data-start="0" data-duration="7.002" data-track-index="3"><span>Pick your package.</span></div>
+    <div id="ap-h3" class="clip txt aph" data-start="0" data-duration="7.002" data-track-index="4"><span>Use code <b>NEWUSER50</b></span></div>
+    <div id="ap-dev" class="clip" data-start="0" data-duration="7.002" data-track-index="5" style="position: absolute; inset: 0" data-layout-allow-overflow data-layout-allow-overlap data-layout-ignore>
+      <div id="ap-phone">
+        <div id="ap-screen">
+          <div id="ap-ui">
+            <img id="ap-s-slot" src="assets/app/screen-slot.png" alt="QuickWash: Book an Appointment, Wednesday Dec 9th, 10:00 AM, Book This Slot" />
+            <img id="ap-s-check" src="assets/app/screen-checkout.png" alt="QuickWash checkout: Have a Promo Code?, QuickWash $99.00, Total Due $105.56" />
+            <img id="ap-s-promo" src="assets/app/screen-promo.png" alt="QuickWash checkout with NEWUSER50: Discount (-$49.50), Subtotal $49.50, Tax $3.28, Total Due $52.78" />
+            <div id="ap-hl-chip" class="hl"></div>
+            <div id="ap-hl-lines" class="hl"></div>
+            <div id="ap-tap2" class="tap"><s></s><b></b></div>
+            <div id="ap-tap3" class="tap"><s></s><b></b></div>
+          </div>
+          <div id="ap-island"></div>
+        </div>
+      </div>
+      <div id="ap-card"><img src="assets/app/svc-list.png" alt="QuickWash: Select a service. QuickWash $99.00, Detail $249.00, Full Detail $399.00" /><div id="ap-card-hl"></div><div id="ap-tap1" class="tap"><s></s><b></b></div></div>
+      <div id="ap-mag"><img src="assets/app/discount-lines.png" alt="Discount (-$49.50), Subtotal $49.50" /></div>
+    </div>
+    <div id="ap-old" class="clip txt" data-start="0" data-duration="7.002" data-track-index="6"><span>$99<i id="ap-strike"></i></span></div>
+    <div id="ap-new" class="clip txt" data-start="0" data-duration="7.002" data-track-index="7"><span>$49.50</span></div>
+    <div id="ap-with" class="clip txt" data-start="0" data-duration="7.002" data-track-index="8"><span>with code</span></div>
+    <div id="ap-tkw" class="clip tk-wrap" data-start="0" data-duration="7.002" data-track-index="9"><div id="ap-tk" class="tk"><div class="tk-in"></div><b>NEWUSER50</b></div></div>
+    <div id="ap-tax" class="clip txt" data-start="0" data-duration="7.002" data-track-index="10"><span>QuickWash · + tax</span></div>
+  </div>
+  <script>
+    (function () {
+      const F = (f) => f / 30;
+      const tl = gsap.timeline({ paused: true });
+      // local = film - 13.867. Cues from Liam's line: pick 15.167, package 15.500, and 16.767, use 17.033,
+      // code 17.333 (the NEWUSER50 checkout + headline), New 17.967 (price callout), at 19.600 (magnified lines)
+      const C = { pick: 1.3, pkg: 1.6333, slot: 2.1666, tslot: 2.6, and: 2.9,
+        tpromo: 3.1666, code: 3.4666, nw: 4.1, at: 5.7333 };
+      const tap = (sel, x, y, t) => {
+        tl.set(sel, { left: x, top: y, opacity: 1 }, t);
+        tl.fromTo(`${sel} b`, { scale: 0.6 }, { scale: 1, duration: F(4), ease: "power2.out" }, t);
+        tl.fromTo(`${sel} s`, { scale: 0.5, opacity: 1 }, { scale: 1.5, opacity: 0, duration: F(12), ease: "power2.out" }, t);
+        tl.to(sel, { opacity: 0, duration: F(4) }, t + F(9));
+      };
+      // step 1: "Just sign up," -> the service list rises in
+      tl.set("#ap-h1", { opacity: 1 }, 0);
+      tl.fromTo("#ap-h1", { y: 24 }, { y: 0, duration: F(6), ease: "power4.out" }, 0);
+      tl.fromTo("#ap-card", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: F(9), ease: "expo.out" }, 0);
+      // "pick your package," -> headline; tap + outline on QuickWash $99
+      tl.set("#ap-h1", { opacity: 0 }, C.pick); tl.set("#ap-h2", { opacity: 1 }, C.pick);
+      tl.fromTo("#ap-h2", { y: 24 }, { y: 0, duration: F(6), ease: "power4.out" }, C.pick);
+      tap("#ap-tap1", 400, 140, C.pkg);
+      tl.to("#ap-card-hl", { opacity: 1, duration: F(3) }, C.pkg);
+      // the card hands over to the phone (time-slot sheet): card shrinks onto the phone screen, phone settles
+      tl.to("#ap-card", { x: -27, y: 4, scale: 0.525, transformOrigin: "0% 0%", duration: F(8), ease: "power3.inOut" }, C.slot);
+      tl.to("#ap-card", { opacity: 0, duration: F(4) }, C.slot + F(5));
+      tl.fromTo("#ap-phone", { opacity: 0, scale: 0.94, transformOrigin: "50% 40%" }, { opacity: 1, scale: 1, duration: F(8), ease: "power3.out" }, C.slot + F(2));
+      tap("#ap-tap2", 660, 1976, C.tslot);
+      // checkout (before the promo); tap "Have a Promo Code?"
+      tl.to("#ap-s-check", { opacity: 1, duration: F(4), ease: "power1.inOut" }, C.and);
+      tap("#ap-tap3", 265, 1622, C.tpromo);
+      // "code": the NEWUSER50 checkout is up on this frame; chip ring; headline
+      tl.set("#ap-s-promo", { opacity: 1 }, C.code);
+      tl.set("#ap-hl-chip", { opacity: 1 }, C.code);
+      tl.set("#ap-h2", { opacity: 0 }, C.code); tl.set("#ap-h3", { opacity: 1 }, C.code);
+      tl.fromTo("#ap-h3", { y: 24 }, { y: 0, duration: F(6), ease: "power4.out" }, C.code);
+      tl.fromTo("#ap-phone", { scale: 1 }, { scale: 1.03, duration: F(10), ease: "power2.out", immediateRender: false }, C.code);
+      // "New User Fifty": $99 struck -> $49.50, with code NEWUSER50, + tax
+      tl.set("#ap-old", { opacity: 1 }, C.nw);
+      tl.fromTo("#ap-strike", { scaleX: 0, rotation: -12 }, { scaleX: 1, rotation: -12, duration: F(6), ease: "power2.out" }, C.nw + F(2));
+      tl.set("#ap-new", { opacity: 1 }, C.nw + F(3));
+      tl.fromTo("#ap-new", { scale: 1.35, transformOrigin: "0% 70%" }, { scale: 1, duration: F(9), ease: "back.out(1.9)" }, C.nw + F(3));
+      tl.set(["#ap-with", "#ap-tkw"], { opacity: 1 }, C.nw + F(6));
+      tl.fromTo("#ap-tkw", { scale: 0.85, transformOrigin: "0% 50%" }, { scale: 1, duration: F(8), ease: "back.out(1.8)" }, C.nw + F(6));
+      tl.set("#ap-tax", { opacity: 1 }, C.nw + F(9));
+      // "at checkout": the Discount / Subtotal lines outlined in the phone and magnified below it
+      tl.to("#ap-hl-chip", { opacity: 0, duration: F(4) }, C.at);
+      tl.set("#ap-hl-lines", { opacity: 1 }, C.at);
+      tl.fromTo("#ap-mag", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: F(8), ease: "expo.out" }, C.at);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["app"] = tl;
+    })();
+  </script>
+</template>
