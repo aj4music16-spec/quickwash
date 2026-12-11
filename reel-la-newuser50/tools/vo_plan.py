@@ -41,6 +41,10 @@ def words(take):
     d = json.load(open(os.path.join(D, f"{take}.words.json")))
     return [[re.sub(r"[^\w'-]", "", w["text"]), w["start"], w["end"]] for w in d["words"] if w.get("type") == "word"]
 
+# Phrase onsets set by ear/envelope where Scribe's word start is late: hook_t1 "L.A." is voiced from 0.02 s (the "el"), Scribe
+# starts it at 0.22 s; cutting there leaves "...-ay" (Scribe heard "Play" on the first render).
+ONSET = {("hook_t1", 0): 0.02}
+
 def acoustic_onset(take, t):
     e = envelope(take); k = int(t * 100); j = k
     while j > 0 and e[j - 1] > -40 and k - j < 30: j -= 1
@@ -49,7 +53,7 @@ def acoustic_onset(take, t):
 
 segs, wordt, prev = [], [], None
 for n, (take, a, z, anchor) in enumerate(PHRASES):
-    ws = words(take); on = acoustic_onset(take, ws[a][1])
+    ws = words(take); on = ONSET.get((take, a)) or acoustic_onset(take, ws[a][1])
     if isinstance(anchor, tuple) and anchor[0] == "pause":
         t = prev[2] + anchor[1]                               # onset = previous phrase's last word end (film) + this pause
     elif isinstance(anchor, tuple):

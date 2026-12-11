@@ -85,7 +85,8 @@ cue = {   # graphic cues (film time, frame-snapped)
     "Quick":    fl(W("quick", 2)),      # row 1 "QuickWash $99 -> $49.50"
     "Detail":   fl(W("detail", 3)),     # row 2 "Detail $249 -> $124.50"
     "Full":     fl(W("full", 4)),       # row 3 "Full Detail $399 -> $199.50"
-    "Every":    fl(W("Every", 5)),      # cut to the van + "Every package"
+    "Every":    fl(W("Every", 5) + 0.5 / FPS),   # cut to the van + "Every package" (nearest frame: the floor put it 0.8 f before the
+                                                 # acoustic onset and 2.4 f before Scribe's on the first Vegas render)
     "fifty":    fl(W("50", 5)),         # "50% OFF" lands (Scribe writes "fifty percent" as "50%")
     "come":     fl(W("we", 6)),         # "We come to you." (on "we")
     "Just":     fl(W("Just", 8)),       # app section: service list card

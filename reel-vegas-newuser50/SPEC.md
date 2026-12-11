@@ -1,8 +1,15 @@
-# QuickWash "New users: 50% off every package" — New Jersey (reel-nj-newuser50)
+# QuickWash "New users: 50% off every package" — Las Vegas (reel-vegas-newuser50)
 
-Output: `../dist/quickwash-nj-newuser50.mp4`. Specs: 1080x1920, 30 fps, 24.300 s (729 frames), H.264 + AAC, ~9.9 Mb/s.
-Loudness: -14.3 LUFS integrated, true peak -1.8 dBTP, LRA 1.8.
-A confident promo for the new-user offer: wide shots of QuickWash detailers working in New Jersey, a price row on each package,
+Output: `../dist/quickwash-vegas-newuser50.mp4`. Specs: 1080x1920, 30 fps, 24.100 s (723 frames), H.264 + AAC, ~9.9 Mb/s.
+Loudness: -14.3 LUFS integrated, true peak -1.8 dBTP, LRA 2.5.
+
+**City variant of `reel-nj-newuser50`.** The only creative changes are the hook: the pin chip reads "Las Vegas" and the hook VO is a new
+take ("Vegas! New to QuickWash? Your first one's half off."). Footage, package rows, van shot, app section, end card, music
+and lines 2-4 are the NJ cut's, re-timed by the same pipeline. The new hook shifts every later cue, and the film is 0.200 s
+shorter than the NJ cut (-6 frames); the music is refit to the new end. Note: the footage is the NJ client footage
+(Jersey City lot and rooftop; p2/p3/v1 show the Jersey City / Manhattan skyline). No on-screen text names New Jersey.
+
+A confident promo for the new-user offer: wide shots of QuickWash detailers at work, a price row on each package,
 an app-proof section built from the client's real screenshots (pick QuickWash → book a slot → apply NEWUSER50 at checkout),
 and an end card with the real App Store listing header.
 
@@ -29,9 +36,12 @@ Edit copy and layout in `tools/build.py`, not in the generated HTML.
 
 ## Structure (every cut and graphic is placed on its spoken word; frames are film frames)
 
+Rows 2-5 give the NJ cut's frames. In this variant every cue after the hook moves with the new take; its frames are in the Cue check
+below (cuts: p1 f107, p2 f162, p3 f219, v1 f274, a1 f405, e1 f615, end f723).
+
 | # | section | frames | s | shot | on screen |
 |---|---|---|---|---|---|
-| 1 | Hook | 0-113 | 0.00-3.77 | h1 | "New Jersey" pin chip, "50% OFF" (orange, 196 px), "every package · new users", all up from frame 0. "50% OFF" punches on "half" (f86). |
+| 1 | Hook | 0-107 | 0.00-3.57 | h1 | "Las Vegas" pin chip, "50% OFF" (orange, 196 px), "every package · new users", all up from frame 0. "50% OFF" punches on "half" (f78). |
 | 2 | Packages | 113-279 | 3.77-9.30 | p1, p2, p3 | "New users · 50% off" chip. A price row lands on each package name and the rows stay: QuickWash ~~$99~~ $49.50 (f113), Detail ~~$249~~ $124.50 (f168), Full Detail ~~$399~~ $199.50 (f224). |
 | 3 | Every package / we come to you | 279-411 | 9.30-13.70 | v1 | "Every package" on the cut, "50% OFF" on "fifty" (f308), white pill "We come to you." on "we" (f357). |
 | 4 | App proof | 411-621 | 13.70-20.70 | a1 (blurred, navy tint) | Real app screens only. "Sign up." + the home screen's "Select a service" card (f411). "Pick your package." on "pick" (f450). Tap ring + orange outline on the QuickWash $99 row on "package" (f460). The card hands off to a drawn phone (448x890, own bezel and island) showing Book an Appointment (f476), tap on "Book This Slot" (f489). Checkout slides in on "and" (f498), tap on "Have a Promo Code?" (f507). On "code" (f515): the NEWUSER50-applied checkout, ring on the code chip, headline "Use code NEWUSER50", success sound. On "New" (f534): ~~$99~~ → $49.50 (104 px orange), "with code" NEWUSER50 ticket, "QuickWash · + tax". On "at" (f583): outline on Discount/Subtotal in the phone plus a magnified white card of the real Discount (-$49.50) / Subtotal $49.50 lines. |
@@ -91,43 +101,52 @@ Stand-ins and notes:
 
 | line | as sent | take | F0 spread |
 |---|---|---|---|
-| hook | `[excited] New Jersey! New to QuickWash? Your first one's half off.` | hook_t1 | 20.4 st |
+| hook | `[excited] Vegas! New to QuickWash? Your first one's half off.` | hook_t1 (Las Vegas variant; NJ take replaced) | - |
 | packages | `[cheerful] The QuickWash. The Detail. The Full Detail. Every package, fifty percent off. And we come to you.` | packages_t1 | 13.7 st |
 | app | `Just sign up, pick your package, and use code New User Fifty at checkout.` | app_t1 (revision 2; replaces code_t1) | 11.5 st |
 | cta | `[cheerful] Download the QuickWash app today.` | cta_t1 | 10.3 st |
 
 Lines are split at their natural pauses, and pause lengths were changed only inside silence. Nothing is time-stretched.
-- Shortened: "Jersey" → "New" by 0.25 s; "off," → "and" and "we" → "come" by 0.12 s each.
+- Hook: "Vegas" at 0.13 s; the pause after it is held at the NJ cut's 0.337 s, and "The QuickWash" starts 0.25 s after "off"
+  (as in the NJ cut; `("pause", s)` anchors in `tools/vo_plan.py`).
+- Vegas: the v1 cut ("Every") is on the frame nearest the acoustic onset, not the frame containing it. The floor rule put it 0.8 f
+  before the onset and 2.4 f before Scribe's "Every" on the first render (outside the +-2 f check). Re-rendered.
+- Shortened: "off," → "and" and "we" → "come" by 0.12 s each.
 - Lengthened: 0.52 s added before "the Detail" and before "the Full Detail", and 0.22 s before "Every", so each package shot holds at least 1.83 s.
 - app_t1 is split into "Just sign up," / "pick your package," / "and use code" / "NEWUSER50 at checkout." with pauses of 0.45/0.30/0.50 s before them so each screen has time to land.
 
 ## Cue check (Scribe on the rendered MP4's audio; hard cuts and graphic onsets detected in the MP4)
 
-| event | picture | spoken | diff (f) |
-|---|---|---|---|
-| cut p1 + QuickWash row | f113 | f113.4 "Quick" | -0.4 |
-| cut p2 + Detail row | f168 | f168.6 "Detail" | -0.6 |
-| cut p3 + Full Detail row | f224 | f225.0 "Full" | -1.0 |
-| cut v1 + "Every package" | f279 | f280.8 "Every" | -1.8 |
-| "50% OFF" | f309 | f308.4 "50%" | +0.6 |
-| "We come to you." | f357 | f357.6 "we" | -0.6 |
-| cut a1 + "Sign up." + list | f411 | f411.6 "Just" | -0.6 |
-| "Pick your package." | f450 | f451.2 "pick" | -1.2 |
-| tap QuickWash row | f461 | f460.8 "package" | +0.2 |
-| chip ring + "Use code NEWUSER50" | f515 | f516.0 "code" | -1.0 |
-| $49.50 callout | f537 | f536.4 "NEWUSER50" | +0.6 |
-| magnified discount card | f584 | f583.2 "at" | +0.8 |
-| cut e1 + end card | f621 | f622.2 "Download" | -1.2 |
+```
+hook punch planned f78 found f79 | 'half' spoken f79.2 diff -0.2
+hook words: Vegas,@0.16 new@1.04 to@1.16 Kwik@1.26 Wash?@1.48 Your@2.02 first@2.14 one's@2.42 half@2.64 off.@2.94 The@3.44 Kwik@3.58 Wash.@3.84
+ok /tmp/claude-0/s/290965817527/scratchpad/cities50/vegas_render
+frames: 723 | hard cuts found in the render: [107, 162, 219, 274, 405, 406, 407, 474, 475, 476, 615, 616, 617, 618]
+near-black frames: none
 
-Scribe on the render: "New Jersey, new to Kwik Wash? Your first one's half off. The Kwik Wash, the Detail, the Full Detail. Every
-package 50% off, and we come to you. Just sign up, pick your package, and use code NEWUSER50 at checkout. Download the Kwik Wash app
-today." (Scribe spells the brand "Kwik Wash"; the audio says QuickWash.)
-All 7 hard cuts are on their planned frames (the other picture-change spikes are the card→phone fade and end-card build). There are no black frames.
+event                        planned  found  | spoken   diff(f)
+cut p1 + row QuickWash       f 107  f 107 | f 107.4   -0.4
+cut p2 + row Detail          f 162  f 162 | f 163.2   -1.2
+cut p3 + row Full Detail     f 219  f 219 | f 219.0   +0.0
+cut v1 + 'Every package'     f 274  f 274 | f 275.4   -1.4
+'50% OFF'                    f 302  f 303 | f 303.0   +0.0
+'We come to you.' pill       f 351  f 351 | f 351.6   -0.6
+cut a1 + 'Sign up.' + list   f 405  f 405 | f 406.2   -1.2
+'Pick your package.'         f 444  f 444 | f 445.8   -1.8
+tap QuickWash row            f 454  f 455 | f 455.4   -0.4
+chip ring + 'Use code'       f 509  f 509 | f 510.6   -1.6
+'$49.50' callout             f 528  f 531 | f 530.4   +0.6
+magnified discount card      f 577  f 578 | f 577.2   +0.8
+cut e1 + end card            f 615  f 615 | f 616.2   -1.2
+
+scribe : Vegas, new to Kwik Wash? Your first one's half off. The Kwik Wash. The Detail. The Full Detail. Every package 50% off, and we come to you. Just sign up, pick your package, and use code NEWUSER50 at checkout. Download the Kwik Wash app today.
+```
+Scribe spells the brand "Quick Wash"/"Kwik Wash"; the audio says QuickWash.
 
 ## Audio (`tools/mix.py` → `assets/audio/mix.m4a`; all videos muted)
 - **Music:** reel-race `bed2.mp3` (ElevenLabs, "driving playful upbeat electronic pop", measured 127.7 BPM). No new generation.
-  - Refit to 24.3 s: started so that a beat lands at 23.90 s.
-  - It plays at full groove to that beat, which rings down to silence exactly at 24.300 s.
+  - Refit to 24.100 s: started so that a beat lands at 23.700 s.
+  - It plays at full groove to that beat, which rings down to silence exactly at 24.100 s.
   - Ducked to -28.5 LUFS under the voice and -24 in pauses.
 - **Nat sound:** each shot's own audio, levelled per shot.
   - Levels: -21 LUFS before the first word, -29 under the voice, -23 in pauses.
@@ -139,15 +158,16 @@ All 7 hard cuts are on their planned frames (the other picture-change spikes are
 
 ## Rebuild
 ```bash
-cd reel-nj-newuser50
+cd reel-vegas-newuser50
 python3 -I tools/screens.py <scratchpad>/nj50/screens-raw   # raw screenshots never enter the repo
-S=<scratchpad with hp/proxy and dirty/proxy>       # raw footage is not in the repo
+S=<scratchpad with hp/proxy and dirty/proxy>       # raw footage is not in the repo; this variant reuses the NJ trims (trim.py not re-run;
+                                                   # mix.py does not read S)
 tools/gen-audio.sh vo <1-4> <take>                 # only if a line must be regenerated (budget: <= 2 takes per line)
 tools/gen-audio.sh stt assets/audio/vo/<take>
 python3 -I tools/vo_plan.py && python3 -I tools/trim.py "$S" && python3 -I tools/mix.py "$S" && python3 -I tools/build.py
 HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1 npx --yes hyperframes@0.9.27 check
-HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1 npx --yes hyperframes@0.9.27 render -o ../dist/quickwash-nj-newuser50.mp4 --quality delivery --max-bitrate 12M
-tools/gen-audio.sh stt <render-audio> mp3 && python3 -I tools/verify_cues.py ../dist/quickwash-nj-newuser50.mp4 <render>.words.json
+HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1 npx --yes hyperframes@0.9.27 render -o ../dist/quickwash-vegas-newuser50.mp4 --quality delivery --max-bitrate 12M
+tools/gen-audio.sh stt <render-audio> mp3 && python3 -I tools/verify_cues.py ../dist/quickwash-vegas-newuser50.mp4 <render>.words.json
 ```
 `check` passes: 0 errors, all contrast and layout checks pass. Two `nested_media_start_basis_ambiguous` warnings are expected (video starts
 are composition-local on purpose).
