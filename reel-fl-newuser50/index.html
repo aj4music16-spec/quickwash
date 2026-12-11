@@ -20,27 +20,27 @@
     </style>
   </head>
   <body>
-    <!-- QuickWash, Florida: new users get 50% off every package with code NEWUSER50. 1080x1920, 30 fps, 731 frames.
+    <!-- QuickWash, Florida: new users get 50% off every package with code NEWUSER50. 1080x1920, 30 fps, 846 frames.
          Every cut and graphic lands on its spoken word (tools/vo_plan.py -> tools/cues.json -> tools/build.py). -->
-    <div id="root" data-composition-id="main" data-start="0" data-duration="24.3666" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="28.2" data-width="1080" data-height="1920">
       <div id="stage" data-layout-ignore></div>
-      <!-- 1. HOOK: detailer at the grille, QuickWash van behind; "Florida" chip + "50% OFF" from frame 0 -->
-      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="3.8353"
+      <!-- 1. HOOK: detailer at the grille, then the van dolly on "We're"; "Florida" chip + "50% OFF" from frame 0, "We come to you." on "comes" -->
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="6.802"
         data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
-      <!-- 2. PACKAGES: QuickWash / Detail / Full Detail, a price row on each spoken name -->
-      <div id="packages" data-composition-id="packages" data-composition-src="compositions/packages.html" data-start="3.8333" data-duration="5.5353"
+      <!-- 2. PACKAGES: "Pick your package" on "You can choose..." (rinse to gloss), then QuickWash / Detail / Full Detail, a price row on each spoken name -->
+      <div id="packages" data-composition-id="packages" data-composition-src="compositions/packages.html" data-start="6.8" data-duration="8.2353"
         data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 2"></div>
-      <!-- 3. EVERY PACKAGE, 50% OFF + WE COME TO YOU: the van dolly -->
-      <div id="every" data-composition-id="every" data-composition-src="compositions/every.html" data-start="9.3666" data-duration="4.402"
+      <!-- 3. EVERY PACKAGE, 50% OFF: the clean Volvo -->
+      <div id="every" data-composition-id="every" data-composition-src="compositions/every.html" data-start="15.0333" data-duration="2.5687"
         data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 3"></div>
       <!-- 4. APP PROOF: real screenshots: service list -> time slot -> checkout -> NEWUSER50 applied ("code") -> $99 -> $49.50 -->
-      <div id="app" data-composition-id="app" data-composition-src="compositions/app.html" data-start="13.7666" data-duration="7.002"
+      <div id="app" data-composition-id="app" data-composition-src="compositions/app.html" data-start="17.6" data-duration="7.002"
         data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 4"></div>
       <!-- 5. END CARD on "Download": App Store header card, badges, NEWUSER50 ticket -->
-      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="20.7666" data-duration="3.602"
+      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="24.6" data-duration="3.602"
         data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
       <!-- premix: ElevenLabs bed (reel-race bed2) + Liam (eleven_v3) + nat sound, ducked, -14 LUFS (tools/mix.py) -->
-      <audio id="mix" class="clip" data-start="0" data-duration="24.3666" data-track-index="4" data-volume="1" src="assets/audio/mix.m4a"></audio>
+      <audio id="mix" class="clip" data-start="0" data-duration="28.2" data-track-index="4" data-volume="1" src="assets/audio/mix.m4a"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};

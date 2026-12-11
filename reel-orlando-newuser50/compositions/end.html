@@ -66,7 +66,7 @@
     (function () {
       const F = (f) => f / 30;
       const tl = gsap.timeline({ paused: true });
-      // the card starts on "Download" (film 20.867): scrim + headline on frame 0, store card, badges, code and fine print by frame 9
+      // the card starts on "Download" (film 24.633): scrim + headline on frame 0, store card, badges, code and fine print by frame 9
       tl.fromTo("#en-scrim", { opacity: 0 }, { opacity: 1, duration: F(5), ease: "power2.out" }, 0);
       tl.fromTo("#en-h > span", { y: 30 }, { y: 0, duration: F(7), ease: "power4.out", stagger: F(1) }, 0);
       tl.fromTo("#en-store", { scale: 0.88, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: F(10), ease: "back.out(1.6)" }, F(2));

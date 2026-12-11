@@ -19,22 +19,33 @@
     #hk-big { left: 64px; top: 262px; color: var(--accent, #ff6600); font-weight: 700; font-size: 196px; line-height: 1; letter-spacing: -0.035em;
       text-shadow: 0 6px 30px rgba(0, 0, 20, 0.5), 0 1px 2px rgba(0, 0, 20, 0.4); }
     #hk-sub { left: 74px; top: 478px; font-weight: 600; font-size: 58px; line-height: 1.12; letter-spacing: -0.01em; }
+    /* "We come to you." headline: white Poppins Bold with the orange-dot pin, under the offer block */
+    #hk-come { left: 66px; top: 596px; display: flex; align-items: center; gap: 22px; opacity: 0; }
+    #hk-come svg { width: 62px; height: 81px; display: block; flex: none; filter: drop-shadow(0 4px 14px rgba(0, 0, 20, 0.5)); }
+    #hk-come span { font-weight: 700; font-size: 92px; line-height: 1; letter-spacing: -0.025em; }
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
     <!-- h1: detailer mitt-washing the foamed grille, QuickWash van behind (IMG_6406 7.60 s, plate blurred) -->
-    <video id="h1" class="clip shot" src="assets/footage/h1-grille-van.mp4" data-start="0" data-duration="3.8353" data-media-start="0" data-track-index="0" muted playsinline></video>
-    <div id="hk-scrim" class="tscrim" data-layout-ignore></div>
-    <div id="hk-chip" class="clip chip" data-start="0" data-duration="3.8353" data-track-index="1"><svg viewBox="0 0 34 44" aria-hidden="true"><path d="M17 1C8.2 1 1 8 1 16.8 1 28.5 17 43 17 43s16-14.5 16-26.2C33 8 25.8 1 17 1z" fill="#ffffff" /><circle cx="17" cy="16.5" r="6" fill="#ff6600" /></svg><span>Florida</span></div>
-    <div id="hk-big" class="clip txt" data-start="0" data-duration="3.8353" data-track-index="2"><span>50% OFF</span></div>
-    <div id="hk-sub" class="clip txt" data-start="0" data-duration="3.8353" data-track-index="3"><span>every package · new users</span></div>
+    <video id="h1" class="clip shot" src="assets/footage/h1-grille-van.mp4" data-start="0" data-duration="2.1687" data-media-start="0" data-track-index="0" muted playsinline></video>
+    <!-- v1: dolly past the QuickWash van logo to the detailer at the Durango (IMG_3730 0.40 s, plate blurred) -->
+    <video id="v1" class="clip shot" src="assets/footage/v1-van-reveal.mp4" data-start="2.1666" data-duration="4.6353" data-media-start="0" data-track-index="0" muted playsinline></video>
+    <div id="hk-scrim" class="tscrim" data-layout-ignore style="height: 1080px"></div>
+    <div id="hk-chip" class="clip chip" data-start="0" data-duration="6.802" data-track-index="1"><svg viewBox="0 0 34 44" aria-hidden="true"><path d="M17 1C8.2 1 1 8 1 16.8 1 28.5 17 43 17 43s16-14.5 16-26.2C33 8 25.8 1 17 1z" fill="#ffffff" /><circle cx="17" cy="16.5" r="6" fill="#ff6600" /></svg><span>Florida</span></div>
+    <div id="hk-big" class="clip txt" data-start="0" data-duration="6.802" data-track-index="2"><span>50% OFF</span></div>
+    <div id="hk-sub" class="clip txt" data-start="0" data-duration="6.802" data-track-index="3"><span>every package · new users</span></div>
+    <div id="hk-come" class="clip txt" data-start="0" data-duration="6.802" data-track-index="4"><svg viewBox="0 0 34 44" aria-hidden="true"><path d="M17 1C8.2 1 1 8 1 16.8 1 28.5 17 43 17 43s16-14.5 16-26.2C33 8 25.8 1 17 1z" fill="#ffffff" /><circle cx="17" cy="16.5" r="6" fill="#ff6600" /></svg><span>We come to you.</span></div>
   </div>
   <script>
     (function () {
       const F = (f) => f / 30;
       const tl = gsap.timeline({ paused: true });
-      // "Your first one's half off": the headline punches on "half" (film 2.800)
-      tl.fromTo("#hk-big", { scale: 1, transformOrigin: "0% 60%" }, { scale: 1.1, duration: F(3), ease: "power2.out", immediateRender: false }, 2.8);
-      tl.to("#hk-big", { scale: 1, duration: F(9), ease: "back.out(2)" }, 2.9);
+      // cut to the van on "We're" (film 2.167); "We come to you." lands on "comes" (3.200): pin drops, words rise
+      tl.set("#hk-come", { opacity: 1 }, 3.2);
+      tl.fromTo("#hk-come span", { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: F(7), ease: "power4.out" }, 3.2);
+      tl.fromTo("#hk-come svg", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: F(9), ease: "back.out(2.2)" }, 3.2);
+      // "the first one is half off": the headline punches on "half" (6.133)
+      tl.fromTo("#hk-big", { scale: 1, transformOrigin: "0% 60%" }, { scale: 1.12, duration: F(3), ease: "power2.out", immediateRender: false }, 6.1333);
+      tl.to("#hk-big", { scale: 1, duration: F(9), ease: "back.out(2)" }, 6.2333);
       window.__timelines = window.__timelines || {};
       window.__timelines["hook"] = tl;
     })();

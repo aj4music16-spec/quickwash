@@ -1,444 +1,571 @@
 {
  "fps": 30,
- "film_end": 24.3667,
+ "film_end": 28.2,
  "cuts": {
   "h1": 0.0,
-  "p1": 3.8333333333333335,
-  "p2": 5.666666666666667,
-  "p3": 7.533333333333333,
-  "v1": 9.366666666666667,
-  "a1": 13.766666666666667,
-  "e1": 20.766666666666666,
-  "end": 24.3667
+  "v1": 2.1666666666666665,
+  "c1": 6.8,
+  "p1": 9.5,
+  "p2": 11.333333333333334,
+  "p3": 13.2,
+  "c2": 15.033333333333333,
+  "a1": 17.6,
+  "e1": 24.6,
+  "end": 28.2
  },
  "cues": {
-  "half": 2.8,
-  "Quick": 3.8333333333333335,
-  "Detail": 5.666666666666667,
-  "Full": 7.533333333333333,
-  "Every": 9.366666666666667,
-  "fifty": 10.333333333333334,
-  "come": 11.966666666666667,
-  "Just": 13.766666666666667,
-  "pick": 15.066666666666666,
-  "package": 15.4,
-  "slot": 15.933333333333334,
-  "tapslot": 16.366666666666667,
-  "and": 16.666666666666668,
-  "tappromo": 16.966666666666665,
-  "code": 17.233333333333334,
-  "New": 17.866666666666667,
-  "at": 19.5,
-  "Download": 20.766666666666666
+  "We": 2.1666666666666665,
+  "comes": 3.2,
+  "half": 6.133333333333334,
+  "You": 7.0,
+  "Quick": 9.5,
+  "Detail": 11.333333333333334,
+  "Full": 13.2,
+  "Every": 15.033333333333333,
+  "fifty": 16.0,
+  "Just": 17.6,
+  "pick": 18.9,
+  "package": 19.233333333333334,
+  "slot": 19.766666666666666,
+  "tapslot": 20.2,
+  "and": 20.5,
+  "tappromo": 20.8,
+  "code": 21.066666666666666,
+  "New": 21.7,
+  "at": 23.333333333333332,
+  "Download": 24.6
  },
  "segments": [
   {
    "phrase": 0,
-   "file": "hook_t1",
-   "src_from": 0.09,
-   "src_to": 1.03,
+   "file": "hook_t2",
+   "src_from": 0.08,
+   "src_to": 0.85,
    "at": 0.07
   },
   {
    "phrase": 1,
-   "file": "hook_t1",
-   "src_from": 1.34,
-   "src_to": 3.897,
-   "at": 1.07
+   "file": "hook_t2",
+   "src_from": 1.087,
+   "src_to": 2.05,
+   "at": 0.93
   },
   {
    "phrase": 2,
-   "file": "packages_t1",
-   "src_from": 0.09,
-   "src_to": 1.09,
-   "at": 3.627
+   "file": "hook_t2",
+   "src_from": 2.27,
+   "src_to": 4.3,
+   "at": 2.113
   },
   {
    "phrase": 3,
-   "file": "packages_t1",
-   "src_from": 1.39,
-   "src_to": 2.29,
-   "at": 5.447
+   "file": "hook_t2",
+   "src_from": 4.52,
+   "src_to": 5.38,
+   "at": 4.143
   },
   {
    "phrase": 4,
-   "file": "packages_t1",
-   "src_from": 2.647,
-   "src_to": 4.11,
-   "at": 7.223
+   "file": "hook_t2",
+   "src_from": 5.52,
+   "src_to": 7.46,
+   "at": 5.003
   },
   {
    "phrase": 5,
-   "file": "packages_t1",
-   "src_from": 4.527,
-   "src_to": 6.59,
-   "at": 9.323
+   "file": "packages_t2",
+   "src_from": 0.027,
+   "src_to": 2.29,
+   "at": 6.943
   },
   {
    "phrase": 6,
-   "file": "packages_t1",
-   "src_from": 6.887,
-   "src_to": 7.71,
-   "at": 11.563
+   "file": "packages_t2",
+   "src_from": 2.5,
+   "src_to": 3.49,
+   "at": 9.297
   },
   {
    "phrase": 7,
-   "file": "packages_t1",
-   "src_from": 7.927,
-   "src_to": 9.05,
-   "at": 12.483
+   "file": "packages_t2",
+   "src_from": 3.647,
+   "src_to": 4.61,
+   "at": 11.11
   },
   {
    "phrase": 8,
-   "file": "app_t1",
-   "src_from": 0.02,
-   "src_to": 0.81,
-   "at": 13.727
+   "file": "packages_t2",
+   "src_from": 4.827,
+   "src_to": 6.17,
+   "at": 12.89
   },
   {
    "phrase": 9,
-   "file": "app_t1",
-   "src_from": 1.01,
-   "src_to": 1.93,
-   "at": 15.017
+   "file": "packages_t2",
+   "src_from": 6.387,
+   "src_to": 8.85,
+   "at": 14.983
   },
   {
    "phrase": 10,
    "file": "app_t1",
-   "src_from": 2.12,
-   "src_to": 3.23,
-   "at": 16.627
+   "src_from": 0.02,
+   "src_to": 0.81,
+   "at": 17.567
   },
   {
    "phrase": 11,
    "file": "app_t1",
-   "src_from": 3.307,
-   "src_to": 5.97,
-   "at": 17.813
+   "src_from": 1.01,
+   "src_to": 1.93,
+   "at": 18.857
   },
   {
    "phrase": 12,
+   "file": "app_t1",
+   "src_from": 2.12,
+   "src_to": 3.23,
+   "at": 20.467
+  },
+  {
+   "phrase": 13,
+   "file": "app_t1",
+   "src_from": 3.307,
+   "src_to": 5.97,
+   "at": 21.653
+  },
+  {
+   "phrase": 14,
    "file": "cta_t1",
    "src_from": 0.04,
    "src_to": 2.07,
-   "at": 20.717
+   "at": 24.557
   }
  ],
  "words": [
   {
    "phrase": 0,
-   "take": "hook_t1",
+   "take": "hook_t2",
    "w": "Florida",
    "start": 0.13,
-   "end": 0.86
+   "end": 0.69
   },
   {
    "phrase": 1,
-   "take": "hook_t1",
+   "take": "hook_t2",
    "w": "New",
-   "start": 1.13,
-   "end": 1.27
+   "start": 0.99,
+   "end": 1.103
   },
   {
    "phrase": 1,
-   "take": "hook_t1",
+   "take": "hook_t2",
    "w": "to",
-   "start": 1.29,
-   "end": 1.35
+   "start": 1.143,
+   "end": 1.203
   },
   {
    "phrase": 1,
-   "take": "hook_t1",
-   "w": "Quick",
-   "start": 1.41,
-   "end": 1.59
-  },
-  {
-   "phrase": 1,
-   "take": "hook_t1",
-   "w": "Wash",
-   "start": 1.65,
-   "end": 1.93
-  },
-  {
-   "phrase": 1,
-   "take": "hook_t1",
-   "w": "Your",
-   "start": 2.15,
-   "end": 2.23
-  },
-  {
-   "phrase": 1,
-   "take": "hook_t1",
-   "w": "first",
-   "start": 2.29,
-   "end": 2.51
-  },
-  {
-   "phrase": 1,
-   "take": "hook_t1",
-   "w": "one's",
-   "start": 2.57,
-   "end": 2.77
-  },
-  {
-   "phrase": 1,
-   "take": "hook_t1",
-   "w": "half",
-   "start": 2.83,
-   "end": 3.07
-  },
-  {
-   "phrase": 1,
-   "take": "hook_t1",
-   "w": "off",
-   "start": 3.17,
-   "end": 3.45
+   "take": "hook_t2",
+   "w": "QuickWash",
+   "start": 1.243,
+   "end": 1.743
   },
   {
    "phrase": 2,
-   "take": "packages_t1",
-   "w": "The",
-   "start": 3.687,
-   "end": 3.777
+   "take": "hook_t2",
+   "w": "We're",
+   "start": 2.173,
+   "end": 2.343
   },
   {
    "phrase": 2,
-   "take": "packages_t1",
-   "w": "quick",
-   "start": 3.837,
-   "end": 4.037
+   "take": "hook_t2",
+   "w": "the",
+   "start": 2.383,
+   "end": 2.443
   },
   {
    "phrase": 2,
-   "take": "packages_t1",
+   "take": "hook_t2",
+   "w": "car",
+   "start": 2.503,
+   "end": 2.703
+  },
+  {
+   "phrase": 2,
+   "take": "hook_t2",
    "w": "wash",
-   "start": 4.097,
-   "end": 4.477
+   "start": 2.763,
+   "end": 3.023
+  },
+  {
+   "phrase": 2,
+   "take": "hook_t2",
+   "w": "that",
+   "start": 3.063,
+   "end": 3.163
+  },
+  {
+   "phrase": 2,
+   "take": "hook_t2",
+   "w": "comes",
+   "start": 3.223,
+   "end": 3.503
+  },
+  {
+   "phrase": 2,
+   "take": "hook_t2",
+   "w": "to",
+   "start": 3.583,
+   "end": 3.683
+  },
+  {
+   "phrase": 2,
+   "take": "hook_t2",
+   "w": "you",
+   "start": 3.763,
+   "end": 4.023
   },
   {
    "phrase": 3,
-   "take": "packages_t1",
-   "w": "the",
-   "start": 5.507,
-   "end": 5.637
+   "take": "hook_t2",
+   "w": "And",
+   "start": 4.203,
+   "end": 4.303
   },
   {
    "phrase": 3,
-   "take": "packages_t1",
-   "w": "detail",
-   "start": 5.677,
-   "end": 6.197
+   "take": "hook_t2",
+   "w": "guess",
+   "start": 4.343,
+   "end": 4.583
+  },
+  {
+   "phrase": 3,
+   "take": "hook_t2",
+   "w": "what",
+   "start": 4.643,
+   "end": 4.863
   },
   {
    "phrase": 4,
-   "take": "packages_t1",
-   "w": "the",
-   "start": 7.283,
-   "end": 7.397
+   "take": "hook_t2",
+   "w": "The",
+   "start": 5.063,
+   "end": 5.163
   },
   {
    "phrase": 4,
-   "take": "packages_t1",
-   "w": "full",
-   "start": 7.557,
+   "take": "hook_t2",
+   "w": "first",
+   "start": 5.223,
+   "end": 5.523
+  },
+  {
+   "phrase": 4,
+   "take": "hook_t2",
+   "w": "one",
+   "start": 5.663,
+   "end": 5.863
+  },
+  {
+   "phrase": 4,
+   "take": "hook_t2",
+   "w": "is",
+   "start": 5.943,
+   "end": 6.083
+  },
+  {
+   "phrase": 4,
+   "take": "hook_t2",
+   "w": "half",
+   "start": 6.163,
+   "end": 6.463
+  },
+  {
+   "phrase": 4,
+   "take": "hook_t2",
+   "w": "off",
+   "start": 6.563,
+   "end": 6.803
+  },
+  {
+   "phrase": 5,
+   "take": "packages_t2",
+   "w": "You",
+   "start": 7.003,
+   "end": 7.097
+  },
+  {
+   "phrase": 5,
+   "take": "packages_t2",
+   "w": "can",
+   "start": 7.117,
+   "end": 7.237
+  },
+  {
+   "phrase": 5,
+   "take": "packages_t2",
+   "w": "choose",
+   "start": 7.297,
+   "end": 7.597
+  },
+  {
+   "phrase": 5,
+   "take": "packages_t2",
+   "w": "any",
+   "start": 7.677,
+   "end": 7.817
+  },
+  {
+   "phrase": 5,
+   "take": "packages_t2",
+   "w": "of",
+   "start": 7.857,
    "end": 7.917
   },
   {
-   "phrase": 4,
-   "take": "packages_t1",
-   "w": "detail",
-   "start": 8.017,
-   "end": 8.537
+   "phrase": 5,
+   "take": "packages_t2",
+   "w": "these",
+   "start": 7.957,
+   "end": 8.137
   },
   {
    "phrase": 5,
-   "take": "packages_t1",
-   "w": "Every",
-   "start": 9.383,
-   "end": 9.597
+   "take": "packages_t2",
+   "w": "packages",
+   "start": 8.177,
+   "end": 8.617
   },
   {
    "phrase": 5,
-   "take": "packages_t1",
-   "w": "package",
-   "start": 9.677,
-   "end": 10.117
-  },
-  {
-   "phrase": 5,
-   "take": "packages_t1",
-   "w": "50",
-   "start": 10.337,
-   "end": 10.937
-  },
-  {
-   "phrase": 5,
-   "take": "packages_t1",
-   "w": "off",
-   "start": 11.017,
-   "end": 11.237
+   "take": "packages_t2",
+   "w": "below",
+   "start": 8.657,
+   "end": 9.057
   },
   {
    "phrase": 6,
-   "take": "packages_t1",
-   "w": "and",
-   "start": 11.623,
-   "end": 11.817
+   "take": "packages_t2",
+   "w": "the",
+   "start": 9.357,
+   "end": 9.457
   },
   {
    "phrase": 6,
-   "take": "packages_t1",
-   "w": "we",
-   "start": 11.977,
-   "end": 12.237
+   "take": "packages_t2",
+   "w": "Quick",
+   "start": 9.517,
+   "end": 9.717
+  },
+  {
+   "phrase": 6,
+   "take": "packages_t2",
+   "w": "Wash",
+   "start": 9.797,
+   "end": 10.137
   },
   {
    "phrase": 7,
-   "take": "packages_t1",
-   "w": "come",
-   "start": 12.543,
-   "end": 12.777
+   "take": "packages_t2",
+   "w": "the",
+   "start": 11.17,
+   "end": 11.283
   },
   {
    "phrase": 7,
-   "take": "packages_t1",
-   "w": "to",
-   "start": 12.837,
-   "end": 12.937
-  },
-  {
-   "phrase": 7,
-   "take": "packages_t1",
-   "w": "you",
-   "start": 13.037,
-   "end": 13.257
+   "take": "packages_t2",
+   "w": "Detail",
+   "start": 11.363,
+   "end": 11.923
   },
   {
    "phrase": 8,
+   "take": "packages_t2",
+   "w": "the",
+   "start": 12.95,
+   "end": 13.043
+  },
+  {
+   "phrase": 8,
+   "take": "packages_t2",
+   "w": "Full",
+   "start": 13.203,
+   "end": 13.463
+  },
+  {
+   "phrase": 8,
+   "take": "packages_t2",
+   "w": "Detail",
+   "start": 13.563,
+   "end": 14.083
+  },
+  {
+   "phrase": 9,
+   "take": "packages_t2",
+   "w": "Every",
+   "start": 15.043,
+   "end": 15.257
+  },
+  {
+   "phrase": 9,
+   "take": "packages_t2",
+   "w": "package",
+   "start": 15.357,
+   "end": 15.777
+  },
+  {
+   "phrase": 9,
+   "take": "packages_t2",
+   "w": "50",
+   "start": 16.017,
+   "end": 16.697
+  },
+  {
+   "phrase": 9,
+   "take": "packages_t2",
+   "w": "off",
+   "start": 16.777,
+   "end": 17.097
+  },
+  {
+   "phrase": 10,
    "take": "app_t1",
    "w": "Just",
-   "start": 13.787,
-   "end": 13.927
+   "start": 17.627,
+   "end": 17.767
   },
   {
-   "phrase": 8,
+   "phrase": 10,
    "take": "app_t1",
    "w": "sign",
-   "start": 13.987,
-   "end": 14.207
+   "start": 17.827,
+   "end": 18.047
   },
   {
-   "phrase": 8,
+   "phrase": 10,
    "take": "app_t1",
    "w": "up",
-   "start": 14.267,
-   "end": 14.367
+   "start": 18.107,
+   "end": 18.207
   },
   {
-   "phrase": 9,
+   "phrase": 11,
    "take": "app_t1",
    "w": "pick",
-   "start": 15.077,
-   "end": 15.247
+   "start": 18.917,
+   "end": 19.087
   },
   {
-   "phrase": 9,
+   "phrase": 11,
    "take": "app_t1",
    "w": "your",
-   "start": 15.267,
-   "end": 15.347
+   "start": 19.107,
+   "end": 19.187
   },
   {
-   "phrase": 9,
+   "phrase": 11,
    "take": "app_t1",
    "w": "package",
-   "start": 15.407,
-   "end": 15.787
+   "start": 19.247,
+   "end": 19.627
   },
   {
-   "phrase": 10,
+   "phrase": 12,
    "take": "app_t1",
    "w": "and",
-   "start": 16.687,
-   "end": 16.847
+   "start": 20.527,
+   "end": 20.687
   },
   {
-   "phrase": 10,
+   "phrase": 12,
    "take": "app_t1",
    "w": "use",
-   "start": 16.967,
-   "end": 17.167
+   "start": 20.807,
+   "end": 21.007
   },
   {
-   "phrase": 10,
+   "phrase": 12,
    "take": "app_t1",
    "w": "code",
-   "start": 17.247,
-   "end": 17.587
+   "start": 21.087,
+   "end": 21.427
   },
   {
-   "phrase": 11,
+   "phrase": 13,
    "take": "app_t1",
    "w": "NEWUSER50",
-   "start": 17.873,
-   "end": 19.227
+   "start": 21.713,
+   "end": 23.067
   },
   {
-   "phrase": 11,
+   "phrase": 13,
    "take": "app_t1",
    "w": "at",
-   "start": 19.507,
-   "end": 19.607
+   "start": 23.347,
+   "end": 23.447
   },
   {
-   "phrase": 11,
+   "phrase": 13,
    "take": "app_t1",
    "w": "checkout",
-   "start": 19.667,
-   "end": 20.127
+   "start": 23.507,
+   "end": 23.967
   },
   {
-   "phrase": 12,
+   "phrase": 14,
    "take": "cta_t1",
    "w": "Download",
-   "start": 20.777,
-   "end": 21.117
+   "start": 24.617,
+   "end": 24.957
   },
   {
-   "phrase": 12,
+   "phrase": 14,
    "take": "cta_t1",
    "w": "the",
-   "start": 21.157,
-   "end": 21.217
+   "start": 24.997,
+   "end": 25.057
   },
   {
-   "phrase": 12,
+   "phrase": 14,
    "take": "cta_t1",
    "w": "Quick",
-   "start": 21.277,
-   "end": 21.457
+   "start": 25.117,
+   "end": 25.297
   },
   {
-   "phrase": 12,
+   "phrase": 14,
    "take": "cta_t1",
    "w": "Wash",
-   "start": 21.517,
-   "end": 21.737
+   "start": 25.357,
+   "end": 25.577
   },
   {
-   "phrase": 12,
+   "phrase": 14,
    "take": "cta_t1",
    "w": "app",
-   "start": 21.877,
-   "end": 22.057
+   "start": 25.717,
+   "end": 25.897
   },
   {
-   "phrase": 12,
+   "phrase": 14,
    "take": "cta_t1",
    "w": "today",
-   "start": 22.097,
-   "end": 22.397
+   "start": 25.937,
+   "end": 26.237
   }
- ]
+ ],
+ "pauses": {
+  "city": 0.3,
+  "we": 0.0,
+  "and": -0.22000000000000036,
+  "the": -0.13999999999999985,
+  "you": 0.2,
+  "quick": -0.12,
+  "detail": 0.6666666666666661,
+  "full": 0.600000000000005,
+  "every": 0.5333333333333314
+ }
 }

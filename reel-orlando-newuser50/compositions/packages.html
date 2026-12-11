@@ -15,7 +15,11 @@
       font-size: 36px; line-height: 1; letter-spacing: 0.01em; white-space: nowrap; box-shadow: 0 6px 24px rgba(0, 0, 30, 0.3); }
     .chip svg { width: 28px; height: 37px; display: block; flex: none; }
     #pk-chip { left: 72px; top: 196px; }
-    /* three fixed rows, x 72-930, pitch 124 px, block y 956-1314, on the bottom scrim */
+    /* header over the rows: "Choose your package" + a down chevron ("below") */
+    #pk-head { left: 72px; top: 862px; display: flex; align-items: center; gap: 14px; opacity: 0; }
+    #pk-head span { font-weight: 700; font-size: 60px; line-height: 1; letter-spacing: -0.015em; }
+    #pk-head svg { width: 52px; height: 52px; display: block; flex: none; }
+    /* three fixed rows, x 72-930, pitch 120 px, block y 968-1316, on the bottom scrim */
     .pk-row { position: absolute; left: 72px; width: 858px; height: 112px; z-index: 3; display: flex; align-items: center; gap: 20px; opacity: 0;
       font-family: Poppins, sans-serif; color: #ffffff; white-space: nowrap; text-shadow: 0 3px 18px rgba(0, 0, 20, 0.6), 0 1px 2px rgba(0, 0, 20, 0.5); }
     .pk-name { flex: 1 1 auto; font-weight: 700; font-size: 62px; line-height: 1; letter-spacing: -0.01em; }
@@ -26,25 +30,34 @@
       text-shadow: 0 4px 22px rgba(0, 0, 20, 0.6), 0 1px 2px rgba(0, 0, 20, 0.5); }
   </style>
   <div id="root" data-composition-id="packages" data-width="1080" data-height="1920">
+    <!-- c1: rinse strips the foam to gloss, van behind (IMG_6398 16.20 s, plate 485 7752 blurred; restored from e816d08) -->
+    <video id="c1" class="clip shot" src="assets/footage/c1-rinse-gloss.mp4" data-start="0" data-duration="2.502" data-media-start="0" data-track-index="0" muted playsinline></video>
     <!-- p1: QuickWash: detailer hand-washing the foamed Volvo, wide (IMG_6405 1.00 s) -->
-    <video id="p1" class="clip shot" src="assets/footage/p1-foam-handwash.mp4" data-start="0" data-duration="1.8687" data-media-start="0" data-track-index="0" muted playsinline></video>
+    <video id="p1" class="clip shot" src="assets/footage/p1-foam-handwash.mp4" data-start="2.5" data-duration="1.8687" data-media-start="0" data-track-index="0" muted playsinline></video>
     <!-- p2: Detail: detailer (QuickWash hoodie) working the interior through the open driver door (IMG_2032 0.00 s) -->
-    <video id="p2" class="clip shot" src="assets/footage/p2-interior-door.mp4" data-start="1.8666" data-duration="1.8687" data-media-start="0" data-track-index="0" muted playsinline></video>
+    <video id="p2" class="clip shot" src="assets/footage/p2-interior-door.mp4" data-start="4.3666" data-duration="1.8353" data-media-start="0" data-track-index="0" muted playsinline></video>
     <!-- p3: Full Detail: detailer finishing the roof, wet glossy hood, Manhattan skyline (IMG_3734 1.20 s, plate blurred) -->
-    <video id="p3" class="clip shot" src="assets/footage/p3-roof-finish.mp4" data-start="3.7333" data-duration="1.8353" data-media-start="0" data-track-index="0" muted playsinline></video>
+    <video id="p3" class="clip shot" src="assets/footage/p3-roof-finish.mp4" data-start="6.2" data-duration="1.8353" data-media-start="0" data-track-index="0" muted playsinline></video>
     <div id="pk-tscrim" class="tscrim" data-layout-ignore style="height: 620px"></div>
-    <div id="pk-bscrim" class="bscrim" data-layout-ignore></div>
-    <div id="pk-chip" class="clip chip" data-start="0" data-duration="5.5687" data-track-index="1"><span>New users · 50% off</span></div>
-    <div id="pk-r1" class="clip pk-row" data-start="0" data-duration="5.5687" data-track-index="2" style="top: 956px"><span class="pk-name">QuickWash</span><span class="pk-old">$99<i class="pk-strike"></i></span><span class="pk-new">$49.50</span></div>
-    <div id="pk-r2" class="clip pk-row" data-start="0" data-duration="5.5687" data-track-index="3" style="top: 1080px"><span class="pk-name">Detail</span><span class="pk-old">$249<i class="pk-strike"></i></span><span class="pk-new">$124.50</span></div>
-    <div id="pk-r3" class="clip pk-row" data-start="0" data-duration="5.5687" data-track-index="4" style="top: 1204px"><span class="pk-name">Full Detail</span><span class="pk-old">$399<i class="pk-strike"></i></span><span class="pk-new">$199.50</span></div>
+    <div id="pk-bscrim" class="bscrim" data-layout-ignore style="top: 680px; height: 1240px"></div>
+    <div id="pk-chip" class="clip chip" data-start="0" data-duration="8.0353" data-track-index="1"><span>New users · 50% off</span></div>
+    <div id="pk-head" class="clip txt" data-start="0" data-duration="8.0353" data-track-index="2"><span>Choose your package</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14l12 12 12-12" fill="none" stroke="#ff6600" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+    <div id="pk-r1" class="clip pk-row" data-start="0" data-duration="8.0353" data-track-index="3" style="top: 968px"><span class="pk-name">QuickWash</span><span class="pk-old">$99<i class="pk-strike"></i></span><span class="pk-new">$49.50</span></div>
+    <div id="pk-r2" class="clip pk-row" data-start="0" data-duration="8.0353" data-track-index="4" style="top: 1088px"><span class="pk-name">Detail</span><span class="pk-old">$249<i class="pk-strike"></i></span><span class="pk-new">$124.50</span></div>
+    <div id="pk-r3" class="clip pk-row" data-start="0" data-duration="8.0353" data-track-index="5" style="top: 1208px"><span class="pk-name">Full Detail</span><span class="pk-old">$399<i class="pk-strike"></i></span><span class="pk-new">$199.50</span></div>
   </div>
   <script>
     (function () {
       const F = (f) => f / 30;
       const tl = gsap.timeline({ paused: true });
-      // row N lands on the frame of its package's spoken name (local = film - 3.900); all three parts are up on that frame
-      const ROW = [0, 1.8666, 3.7333];
+      // the header on "You" (film 7.033; the cut is on "You", or just before it in the pause after "off!" when the van dolly
+      // ran out); the chevron nods down for "below". Row N lands on the frame of its package's spoken name (local = film - 7.033)
+      const HD = 0;
+      tl.set("#pk-head", { opacity: 1 }, HD);
+      tl.fromTo("#pk-head span", { x: -36 }, { x: 0, duration: F(7), ease: "power4.out" }, HD);
+      tl.fromTo("#pk-head svg", { y: -18, opacity: 0 }, { y: 0, opacity: 1, duration: F(8), ease: "back.out(2.4)" }, HD + F(3));
+      tl.fromTo("#pk-head svg", { y: 0 }, { y: 12, duration: F(5), ease: "power1.inOut", yoyo: true, repeat: 3, immediateRender: false }, HD + F(14));
+      const ROW = [2.5, 4.3666, 6.2];
       ROW.forEach((t, i) => {
         const r = `#pk-r${i + 1}`;
         tl.set(r, { opacity: 1 }, t);

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Footage for "New users: 50% off every package" (reel-fl-newuser50): cut each shot's window into assets/footage/, starting at
+"""Footage for "New users: 50% off every package" (reel-nj-newuser50): cut each shot's window into assets/footage/, starting at
 the shot's in point (media-start 0) with a 0.3 s tail handle (none past the film's end). Adapted from reel-winter/tools/trim.py.
 
-Sources (scratchpad, client footage shot in New Jersey; reused unchanged for this Florida variant, trim not re-run): hp/proxy (July Jersey City lot, black Volvo + QuickWash van) and
+Sources (scratchpad, client footage shot in New Jersey): hp/proxy (July Jersey City lot, black Volvo + QuickWash van) and
 dirty/proxy (Jersey City rooftop, grey Durango, purple QuickWash hoodie) - 1080x1920 portrait 30 fps; the HLG HDR originals are
 already tone-mapped to SDR in the proxies (zscale linear -> hable -> bt709; IMG_37xx are SDR). One light grade for every shot:
 eq contrast 1.05, saturation 1.08. Nothing is scaled, cropped or moved. The clip's own sound is kept (AAC) for the nat-sound
@@ -10,7 +10,10 @@ mix (tools/mix.py); the <video> elements are muted.
 
 Plates: a readable plate is covered by a box blur that follows it (SSD template tracker on half-size grey frames from an anchor
 box read off one frame by eye, forwards and backwards; as reel-orlando / reel-winter).
-Usage: python3 -I tools/trim.py <scratchpad dir> [shot ...]"""
+Usage: python3 -I tools/trim.py <scratchpad dir> [shot ...]
+Revision 3: the proxies are no longer in the scratchpad, so trim.py was not re-run; the committed clips are used as trimmed
+(h1 4.07, v1 4.70, c1 3.60, p1 2.13, p2 2.17, p3 2.13, c2 2.90, a1 7.30, e1 3.60 s) and tools/vo_plan.py fits the cuts to them.
+c1's row is the NJ cut's (git e816d08)."""
 
 import json, os, subprocess, sys
 import numpy as np
@@ -31,6 +34,8 @@ SHOTS = [
     ("p2", "p2-interior-door",   "dirty/proxy/IMG_2032.mp4",  0.00, []),
     ("p3", "p3-roof-finish",     "dirty/proxy/IMG_3734.mp4",  1.20, [(2.3, 70, 1695, 180, 170)]),    # H45-VLA
     ("v1", "v1-van-reveal",      "dirty/proxy/IMG_3730.mp4",  0.40, [(3.8, 560, 1156, 150, 112)]),   # H45-VLA (dolly)
+    ("c1", "c1-rinse-gloss",     "hp/proxy/IMG_6398.mp4",    16.20, [(17.0, 425, 1225, 210, 140)]),  # 485 7752 (the NJ cut's c1, restored from e816d08)
+    ("c2", "c2-clean-front",     "hp/proxy/IMG_6432.mp4",     2.40, []),   # clean Volvo front, no plate in frame (reel-qw01's trim, copied)
     ("a1", "a1-rinse-blur",      "hp/proxy/IMG_6398.mp4",    14.00, []),   # app-section background, blurred in ffmpeg (BLUR)
     ("e1", "e1-hero-van",        "hp/proxy/IMG_6399.mp4",    15.30, [(16.5, 500, 1230, 230, 150)]),  # 485 7752
 ]

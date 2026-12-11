@@ -1,4 +1,4 @@
-"""Premix for "New users: 50% off every package" (reel-nj-newuser50): nat sound from the shots + Liam's VO (placed from
+"""Premix for "New users: 50% off every package" (reel-nj-newuser50; New Jersey variant of reel-nj-newuser50): nat sound from the shots + Liam's VO (placed from
 tools/cues.json) + reel-race's ElevenLabs bed2 (~127.7 BPM electronic pop, reused, no new generation).
 Usage: python3 -I tools/mix.py <scratchpad dir> [out.m4a]      (adapted from reel-winter/tools/mix.py)
 
@@ -7,8 +7,11 @@ Usage: python3 -I tools/mix.py <scratchpad dir> [out.m4a]      (adapted from ree
 - Nat sound: each shot's own clip audio (the trimmed footage keeps it) laid on the picture cuts with 40 ms crossfades, levelled
   per shot (ebur128, gain capped at +14 dB), NAT_UNDER under the voice, NAT_GAP in VO pauses > 0.25 s, NAT_OPEN before the first
   word. DIPS mutes stretches of a shot's sound that carry bystander speech (found by Scribe on the nat stem).
-- Music: assets/audio/music/bed2.mp3 started at BED_IN so that one of its beats lands at FILM - RING; it plays at full groove
-  (ducked under the voice) up to that beat, and that beat rings down to silence exactly at the film's last sample.
+- Music: assets/audio/music/bed2.mp3 (26.04 s; its groove stops on the downbeat at END_SRC = 22.53 s and the rest is its own
+  decay). Revision 3: the film is longer than the groove, so whole bars are repeated from the steady middle (extend(): the cut
+  point and bar length are matched on the 10 ms envelope over 3 s and on the waveform over 40 ms, joined with a 40 ms equal-power
+  crossfade, as reel-race/tools/extend_bed.py). The bed is started at BED_IN so that its own final downbeat lands at FILM - RING:
+  it plays at full groove (ducked under the voice) to the end, and its natural decay rings down to silence on the last sample.
 - Master: integrated loudness to -14 LUFS, then a 4x-oversampled limiter (true peak <= -1 dBTP), trimmed to the film length."""
 import json, os, subprocess, sys
 import numpy as np
@@ -19,9 +22,9 @@ C = json.load(open("tools/cues.json")); FILM = C["film_end"]; N = int(round(FILM
 NAT_UNDER, NAT_GAP, NAT_OPEN = -29.0, -23.0, -21.0       # LUFS of the levelled nat bed (before the master gain)
 MUSIC_UNDER, MUSIC_GAP = -28.5, -24.0                     # LUFS of the bed under the voice / in pauses
 BEAT0, BEAT = 0.025, 60 / 127.7                           # bed2 beat grid (onset autocorrelation)
-RING = 0.40                                               # the last beat rings down over this
-k = int((FILM - RING - BEAT0) / BEAT) + 1
-BED_IN = round(BEAT0 + k * BEAT - (FILM - RING), 4)       # source time of film 0
+BAR = 4 * BEAT
+END_SRC = 22.53                                           # bed2's final downbeat (the groove stops here; then its own decay)
+RING = 0.40                                               # the final downbeat rings down over this
 MUSIC_END_BEAT = FILM - RING
 
 def load(path, ss=None, t=None, af=None):
@@ -64,10 +67,10 @@ def ramp(mask_db, ms=120):
     return np.convolve(mask_db, ker, "same")
 
 # ---- nat sound
-FOOT = {"h1": "h1-grille-van", "p1": "p1-foam-handwash", "p2": "p2-interior-door", "p3": "p3-roof-finish",
-        "v1": "v1-van-reveal", "a1": "a1-rinse-blur", "e1": "e1-hero-van"}
+FOOT = {"h1": "h1-grille-van", "v1": "v1-van-reveal", "c1": "c1-rinse-gloss", "p1": "p1-foam-handwash", "p2": "p2-interior-door",
+        "p3": "p3-roof-finish", "c2": "c2-clean-front", "a1": "a1-rinse-blur", "e1": "e1-hero-van"}
 TRIM = {"a1": -7.0}                                      # dB: the rinse sits further back behind the app screens
-DIPS = {}                                                 # shot -> [(local from, local to)] bystander speech muted
+DIPS = {"c2": [(0.0, 2.9)]}                               # shot -> [(local from, local to)] bystander speech muted (c2: "sometimes. Um, they play" throughout)
 XF = 0.04
 nat = np.zeros((N, 2), np.float32)
 for i, k in enumerate(ORDER[:-1]):
@@ -87,14 +90,34 @@ nat *= db(ramp(nat_db) - (-23.0))[:, None]
 nt = int(RING * SR); nat[-nt:] *= (np.linspace(1, 0, nt) ** 2)[:, None]   # the rinse fades with the music's last beat
 
 # ---- music
-mus = load("assets/audio/music/bed2.mp3", BED_IN)[:N]
+def extend(x, add):
+    """Repeat `add` seconds (whole bars) of the steady middle: cut at t1 in 10-14 s, jump back to t2 = t1 - L (L within 30 ms of
+    `add`), best envelope match over the next 3 s, refined to the sample on the waveform; 40 ms equal-power crossfade."""
+    m = x.mean(1); hop = SR // 100; env = np.sqrt(np.convolve(m ** 2, np.ones(hop) / hop, "same"))[::hop]
+    def ec(a, b, n=300):
+        A, B = env[a:a + n] - env[a:a + n].mean(), env[b:b + n] - env[b:b + n].mean()
+        return float((A * B).sum() / (np.linalg.norm(A) * np.linalg.norm(B) + 1e-9))
+    best = max((ec(int(t1 * 100), int((t1 - L) * 100)), t1, L) for t1 in np.arange(10.0, 14.0, 0.01) for L in np.arange(add - 0.03, add + 0.031, 0.005))
+    _, t1, L = best; i1 = int(t1 * SR); w = int(0.04 * SR); a = m[i1:i1 + w]
+    i2 = max(((float((a * m[j:j + w]).sum() / (np.linalg.norm(a) * np.linalg.norm(m[j:j + w]) + 1e-9)), j)
+              for j in range(int((t1 - L) * SR) - int(0.012 * SR), int((t1 - L) * SR) + int(0.012 * SR))))[1]
+    f = int(0.04 * SR); tt = np.linspace(0, np.pi / 2, f)[:, None]
+    y = np.concatenate([x[:i1 - f], x[i1 - f:i1] * np.cos(tt) + x[i2:i2 + f] * np.sin(tt), x[i2 + f:]])
+    print(f"bed: cut {t1:.2f} s -> back to {i2 / SR:.3f} s (repeat {(i1 - i2) / SR:.3f} s, envelope r {best[0]:.3f}); {len(y) / SR:.2f} s")
+    return y.astype(np.float32), (i1 - i2) / SR
+bed = load("assets/audio/music/bed2.mp3"); end_src = END_SRC
+nbars = int(np.ceil((FILM - RING - END_SRC) / BAR)) if FILM - RING > END_SRC else 0
+if nbars: bed, rep = extend(bed, nbars * BAR); end_src += rep
+BED_IN = round(end_src - (FILM - RING), 4)                # source time of film 0 (>= 0)
+print(f"bed: {nbars} bar(s) repeated; final downbeat at source {end_src:.3f} s -> film {FILM - RING:.3f} s; starts at source {BED_IN:.3f} s")
+mus = bed[int(round(BED_IN * SR)):][:N]
 mus = np.pad(mus, ((0, N - len(mus)), (0, 0)))
 ml = lufs(mus); mus *= db(-23.0 - ml)
 mus_db = ramp(np.where(act, MUSIC_UNDER, MUSIC_GAP).astype(np.float64), 200)
 mus *= db(mus_db - (-23.0))[:, None]
 mus[:int(0.02 * SR)] *= np.linspace(0, 1, int(0.02 * SR))[:, None]
 e0 = int(MUSIC_END_BEAT * SR); tail = N - e0
-mus[e0:] *= (np.linspace(1, 0, tail) ** 2)[:, None]       # the last beat rings down to silence at the film's end
+mus[e0:] *= (np.linspace(1, 0, tail) ** 1.5)[:, None]    # the final downbeat's own decay, faded to silence on the last sample
 
 # ---- UI sounds in the app section (reel-apptech's tap / success): taps on QuickWash $99, Book This Slot, Have a Promo Code?;
 # the success chime when NEWUSER50 is applied (on "code")

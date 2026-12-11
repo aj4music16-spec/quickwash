@@ -1,20 +1,25 @@
 """Write index.html and compositions/*.html from tools/cues.json (made by tools/vo_plan.py), so every cut and every graphic sits
 on the frame of its spoken word.  Usage: python3 -I tools/build.py   (then: npx hyperframes@0.9.27 check)
-Edit copy and styling here, not in the generated HTML. (Pattern: reel-orlando/tools/build.py.)"""
+Edit copy and styling here, not in the generated HTML. (Pattern: reel-orlando/tools/build.py.) City variant (New Jersey) of reel-nj-newuser50:
+only the hook chip text and the hook VO differ. Revision 3: the client's new opening (hook: h1 -> v1 with "We come to you." on "comes";
+packages: c1 under "You can choose any of these packages below!"; "Every package" on c2)."""
 import json, math, os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 C = json.load(open("tools/cues.json")); cut = C["cuts"]; q = C["cues"]; END = C["film_end"]
 fr = lambda t: round(t * 30)
 s = lambda t: f"{math.floor(fr(t) / 30 * 1e4 + 1e-9) / 1e4:.4f}".rstrip("0").rstrip(".")     # a start never rounds late
 d = lambda a, b: f"{(fr(b) - fr(a)) / 30 + 0.002:.4f}".rstrip("0").rstrip(".")              # back-to-back pieces overlap 2 ms
-ORDER = ["h1", "p1", "p2", "p3", "v1", "a1", "e1", "end"]
-FILE = {"h1": "h1-grille-van", "p1": "p1-foam-handwash", "p2": "p2-interior-door", "p3": "p3-roof-finish",
-        "v1": "v1-van-reveal", "a1": "a1-rinse-blur", "e1": "e1-hero-van"}
+CITY = "New Jersey"                                            # the hook's pin chip (the only on-screen city text)
+ORDER = ["h1", "v1", "c1", "p1", "p2", "p3", "c2", "a1", "e1", "end"]
+FILE = {"h1": "h1-grille-van", "v1": "v1-van-reveal", "c1": "c1-rinse-gloss", "p1": "p1-foam-handwash", "p2": "p2-interior-door",
+        "p3": "p3-roof-finish", "c2": "c2-clean-front", "a1": "a1-rinse-blur", "e1": "e1-hero-van"}
 NOTE = {"h1": "detailer mitt-washing the foamed grille, QuickWash van behind (IMG_6406 7.60 s, plate blurred)",
         "p1": "QuickWash: detailer hand-washing the foamed Volvo, wide (IMG_6405 1.00 s)",
         "p2": "Detail: detailer (QuickWash hoodie) working the interior through the open driver door (IMG_2032 0.00 s)",
         "p3": "Full Detail: detailer finishing the roof, wet glossy hood, Manhattan skyline (IMG_3734 1.20 s, plate blurred)",
         "v1": "dolly past the QuickWash van logo to the detailer at the Durango (IMG_3730 0.40 s, plate blurred)",
+        "c1": "rinse strips the foam to gloss, van behind (IMG_6398 16.20 s, plate 485 7752 blurred; restored from e816d08)",
+        "c2": "the clean, glossy Volvo front three-quarter, no plate in frame (IMG_6432 2.40 s; reel-qw01's trim)",
         "a1": "app-section background: the rinse (IMG_6398 14.00 s), heavily blurred in ffmpeg, under a navy tint",
         "e1": "the clean wet Volvo front, QuickWash van behind (IMG_6399 15.30 s, plate blurred)"}
 nxt = {k: cut[ORDER[i + 1]] for i, k in enumerate(ORDER[:-1])}
@@ -64,31 +69,47 @@ PIN = ('<svg viewBox="0 0 34 44" aria-hidden="true"><path d="M17 1C8.2 1 1 8 1 1
        'fill="#ffffff" /><circle cx="17" cy="16.5" r="6" fill="#ff6600" /></svg>')
 files = {}
 
-# ---- 1. HOOK (frame 0 = thumbnail: chip + offer already up; "50% OFF" punches on "half off")
-t0, t1 = 0.0, cut["p1"]; Ln = t1 - t0
+# ---- 1. HOOK (frame 0 = thumbnail: chip + offer already up). h1 under "<City>! New to QuickWash?", the van dolly (v1) from "We're";
+# "We come to you." lands on "comes"; "50% OFF" punches on "half off". The chip stays up through the hook.
+t0, t1 = 0.0, cut["c1"]; Ln = t1 - t0
 files["hook"] = head("""    #hk-chip { left: 72px; top: 196px; }
     #hk-scrim { background: linear-gradient(180deg, rgba(0, 0, 40, 0.74) 0%, rgba(0, 0, 40, 0.56) 40%, rgba(0, 0, 40, 0) 100%); }
     #hk-big { left: 64px; top: 262px; color: var(--accent, #ff6600); font-weight: 700; font-size: 196px; line-height: 1; letter-spacing: -0.035em;
       text-shadow: 0 6px 30px rgba(0, 0, 20, 0.5), 0 1px 2px rgba(0, 0, 20, 0.4); }
     #hk-sub { left: 74px; top: 478px; font-weight: 600; font-size: 58px; line-height: 1.12; letter-spacing: -0.01em; }
-""", "hook") + videos("h1", "h1", t0) + f"""    <div id="hk-scrim" class="tscrim" data-layout-ignore></div>
-    <div id="hk-chip" class="clip chip" data-start="0" data-duration="{d(0, Ln)}" data-track-index="1">{PIN}<span>New Jersey</span></div>
+    /* "We come to you." headline: white Poppins Bold with the orange-dot pin, under the offer block */
+    #hk-come { left: 66px; top: 596px; display: flex; align-items: center; gap: 22px; opacity: 0; }
+    #hk-come svg { width: 62px; height: 81px; display: block; flex: none; filter: drop-shadow(0 4px 14px rgba(0, 0, 20, 0.5)); }
+    #hk-come span { font-weight: 700; font-size: 92px; line-height: 1; letter-spacing: -0.025em; }
+""", "hook") + videos("h1", "v1", t0) + f"""    <div id="hk-scrim" class="tscrim" data-layout-ignore style="height: 1080px"></div>
+    <div id="hk-chip" class="clip chip" data-start="0" data-duration="{d(0, Ln)}" data-track-index="1">{PIN}<span>{CITY}</span></div>
     <div id="hk-big" class="clip txt" data-start="0" data-duration="{d(0, Ln)}" data-track-index="2"><span>50% OFF</span></div>
     <div id="hk-sub" class="clip txt" data-start="0" data-duration="{d(0, Ln)}" data-track-index="3"><span>every package · new users</span></div>
-""" + tail(f"""      // "Your first one's half off": the headline punches on "half" (film {q['half']:.3f})
-      tl.fromTo("#hk-big", {{ scale: 1, transformOrigin: "0% 60%" }}, {{ scale: 1.1, duration: F(3), ease: "power2.out", immediateRender: false }}, {s(q['half'])});
+    <div id="hk-come" class="clip txt" data-start="0" data-duration="{d(0, Ln)}" data-track-index="4">{PIN}<span>We come to you.</span></div>
+""" + tail(f"""      // cut to the van on "We're" (film {cut['v1']:.3f}); "We come to you." lands on "comes" ({q['comes']:.3f}): pin drops, words rise
+      tl.set("#hk-come", {{ opacity: 1 }}, {s(q['comes'])});
+      tl.fromTo("#hk-come span", {{ y: 46, opacity: 0 }}, {{ y: 0, opacity: 1, duration: F(7), ease: "power4.out" }}, {s(q['comes'])});
+      tl.fromTo("#hk-come svg", {{ y: -60, opacity: 0 }}, {{ y: 0, opacity: 1, duration: F(9), ease: "back.out(2.2)" }}, {s(q['comes'])});
+      // "the first one is half off": the headline punches on "half" ({q['half']:.3f})
+      tl.fromTo("#hk-big", {{ scale: 1, transformOrigin: "0% 60%" }}, {{ scale: 1.12, duration: F(3), ease: "power2.out", immediateRender: false }}, {s(q['half'])});
       tl.to("#hk-big", {{ scale: 1, duration: F(9), ease: "back.out(2)" }}, {s(q['half'] + 3 / 30)});
 """, "hook")
 
-# ---- 2. PACKAGES (three shots; a price row lands on each package's spoken name and stays)
-t0, t1 = cut["p1"], cut["v1"]; Ln = t1 - t0
+# ---- 2. PACKAGES (c1 under "You can choose any of these packages below!" with the "Choose your package" header; then three shots,
+# a price row landing on each package's spoken name and staying)
+t0, t1 = cut["c1"], cut["c2"]; Ln = t1 - t0
 ROWS = [("Quick", "QuickWash", "$99", "$49.50"), ("Detail", "Detail", "$249", "$124.50"), ("Full", "Full Detail", "$399", "$199.50")]
 rows = "\n".join(
-    f'    <div id="pk-r{i + 1}" class="clip pk-row" data-start="0" data-duration="{d(0, Ln)}" data-track-index="{2 + i}" style="top: {956 + 124 * i}px">'
+    f'    <div id="pk-r{i + 1}" class="clip pk-row" data-start="0" data-duration="{d(0, Ln)}" data-track-index="{3 + i}" style="top: {968 + 120 * i}px">'
     f'<span class="pk-name">{n}</span><span class="pk-old">{o}<i class="pk-strike"></i></span><span class="pk-new">{nw}</span></div>'
     for i, (_, n, o, nw) in enumerate(ROWS))
+CHEV = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14l12 12 12-12" fill="none" stroke="#ff6600" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg>'
 files["packages"] = head("""    #pk-chip { left: 72px; top: 196px; }
-    /* three fixed rows, x 72-930, pitch 124 px, block y 956-1314, on the bottom scrim */
+    /* header over the rows: "Choose your package" + a down chevron ("below") */
+    #pk-head { left: 72px; top: 862px; display: flex; align-items: center; gap: 14px; opacity: 0; }
+    #pk-head span { font-weight: 700; font-size: 60px; line-height: 1; letter-spacing: -0.015em; }
+    #pk-head svg { width: 52px; height: 52px; display: block; flex: none; }
+    /* three fixed rows, x 72-930, pitch 120 px, block y 968-1316, on the bottom scrim */
     .pk-row { position: absolute; left: 72px; width: 858px; height: 112px; z-index: 3; display: flex; align-items: center; gap: 20px; opacity: 0;
       font-family: Poppins, sans-serif; color: #ffffff; white-space: nowrap; text-shadow: 0 3px 18px rgba(0, 0, 20, 0.6), 0 1px 2px rgba(0, 0, 20, 0.5); }
     .pk-name { flex: 1 1 auto; font-weight: 700; font-size: 62px; line-height: 1; letter-spacing: -0.01em; }
@@ -97,11 +118,18 @@ files["packages"] = head("""    #pk-chip { left: 72px; top: 196px; }
       transform-origin: 0 50%; transform: rotate(-12deg) scaleX(0); box-shadow: 0 1px 4px rgba(0, 0, 20, 0.4); }
     .pk-new { flex: none; display: inline-block; font-weight: 700; font-size: 96px; line-height: 1; letter-spacing: -0.03em; color: var(--accent, #ff6600);
       text-shadow: 0 4px 22px rgba(0, 0, 20, 0.6), 0 1px 2px rgba(0, 0, 20, 0.5); }
-""", "packages") + videos("p1", "p3", t0) + f"""    <div id="pk-tscrim" class="tscrim" data-layout-ignore style="height: 620px"></div>
-    <div id="pk-bscrim" class="bscrim" data-layout-ignore></div>
+""", "packages") + videos("c1", "p3", t0) + f"""    <div id="pk-tscrim" class="tscrim" data-layout-ignore style="height: 620px"></div>
+    <div id="pk-bscrim" class="bscrim" data-layout-ignore style="top: 680px; height: 1240px"></div>
     <div id="pk-chip" class="clip chip" data-start="0" data-duration="{d(0, Ln)}" data-track-index="1"><span>New users · 50% off</span></div>
+    <div id="pk-head" class="clip txt" data-start="0" data-duration="{d(0, Ln)}" data-track-index="2"><span>Choose your package</span>{CHEV}</div>
 {rows}
-""" + tail(f"""      // row N lands on the frame of its package's spoken name (local = film - {t0:.3f}); all three parts are up on that frame
+""" + tail(f"""      // the header on "You" (film {q['You']:.3f}; the cut is on "You", or just before it in the pause after "off!" when the van dolly
+      // ran out); the chevron nods down for "below". Row N lands on the frame of its package's spoken name (local = film - {t0:.3f})
+      const HD = {L(q['You'], t0)};
+      tl.set("#pk-head", {{ opacity: 1 }}, HD);
+      tl.fromTo("#pk-head span", {{ x: -36 }}, {{ x: 0, duration: F(7), ease: "power4.out" }}, HD);
+      tl.fromTo("#pk-head svg", {{ y: -18, opacity: 0 }}, {{ y: 0, opacity: 1, duration: F(8), ease: "back.out(2.4)" }}, HD + F(3));
+      tl.fromTo("#pk-head svg", {{ y: 0 }}, {{ y: 12, duration: F(5), ease: "power1.inOut", yoyo: true, repeat: 3, immediateRender: false }}, HD + F(14));
       const ROW = [{", ".join(L(q[w], t0) for w, _, _, _ in ROWS)}];
       ROW.forEach((t, i) => {{
         const r = `#pk-r${{i + 1}}`;
@@ -113,24 +141,19 @@ files["packages"] = head("""    #pk-chip { left: 72px; top: 196px; }
       }});
 """, "packages")
 
-# ---- 3. EVERY PACKAGE + WE COME TO YOU (the van dolly)
-t0, t1 = cut["v1"], cut["a1"]; Ln = t1 - t0
+# ---- 3. EVERY PACKAGE, 50% OFF (the clean, glossy Volvo)
+t0, t1 = cut["c2"], cut["a1"]; Ln = t1 - t0
 files["every"] = head("""    #ev-scrim { background: linear-gradient(180deg, rgba(0, 0, 40, 0.74) 0%, rgba(0, 0, 40, 0.6) 45%, rgba(0, 0, 40, 0) 100%); }
     #ev-h { left: 72px; top: 196px; font-weight: 700; font-size: 84px; line-height: 1; letter-spacing: -0.02em; }
     #ev-big { left: 64px; top: 288px; color: var(--accent, #ff6600); font-weight: 700; font-size: 176px; line-height: 1; letter-spacing: -0.035em; opacity: 0;
       text-shadow: 0 6px 30px rgba(0, 0, 20, 0.5), 0 1px 2px rgba(0, 0, 20, 0.4); }
-    #ev-come { left: 72px; top: 492px; height: 76px; font-size: 44px; border-radius: 38px; background: #ffffff; color: var(--navy, #000099); opacity: 0; }
-    #ev-come svg path { fill: var(--navy, #000099); }
-""", "every") + videos("v1", "v1", t0) + f"""    <div id="ev-scrim" class="tscrim" data-layout-ignore></div>
+""", "every") + videos("c2", "c2", t0) + f"""    <div id="ev-scrim" class="tscrim" data-layout-ignore></div>
     <div id="ev-h" class="clip txt" data-start="0" data-duration="{d(0, Ln)}" data-track-index="1"><span>Every package</span></div>
     <div id="ev-big" class="clip txt" data-start="0" data-duration="{d(0, Ln)}" data-track-index="2"><span>50% OFF</span></div>
-    <div id="ev-come" class="clip chip" data-start="0" data-duration="{d(0, Ln)}" data-track-index="3">{PIN}<span>We come to you.</span></div>
-""" + tail(f"""      // "Every package" on the cut (film {t0:.3f}); "50% OFF" on "fifty" ({q['fifty']:.3f}); the "We come to you." pill on "we" ({q['come']:.3f})
+""" + tail(f"""      // "Every package" on the cut (film {t0:.3f}); "50% OFF" on "fifty" ({q['fifty']:.3f})
       tl.fromTo("#ev-h", {{ y: 26 }}, {{ y: 0, duration: F(6), ease: "power4.out" }}, 0);
       tl.set("#ev-big", {{ opacity: 1 }}, {L(q['fifty'], t0)});
       tl.fromTo("#ev-big", {{ scale: 1.3, transformOrigin: "0% 60%" }}, {{ scale: 1, duration: F(9), ease: "back.out(1.9)" }}, {L(q['fifty'], t0)});
-      tl.set("#ev-come", {{ opacity: 1 }}, {L(q['come'], t0)});
-      tl.fromTo("#ev-come", {{ x: -40 }}, {{ x: 0, duration: F(7), ease: "power4.out" }}, {L(q['come'], t0)});
 """, "every")
 
 # ---- 4. APP PROOF (real screenshots; blurred rinse behind a navy tint)
@@ -340,16 +363,16 @@ index = f"""<!doctype html>
     </style>
   </head>
   <body>
-    <!-- QuickWash, New Jersey: new users get 50% off every package with code NEWUSER50. 1080x1920, 30 fps, {fr(END)} frames.
+    <!-- QuickWash, {CITY}: new users get 50% off every package with code NEWUSER50. 1080x1920, 30 fps, {fr(END)} frames.
          Every cut and graphic lands on its spoken word (tools/vo_plan.py -> tools/cues.json -> tools/build.py). -->
     <div id="root" data-composition-id="main" data-start="0" data-duration="{s(END)}" data-width="1080" data-height="1920">
       <div id="stage" data-layout-ignore></div>
-      <!-- 1. HOOK: detailer at the grille, QuickWash van behind; "New Jersey" chip + "50% OFF" from frame 0 -->
-{host("hook", 0, cut["p1"], 1)}
-      <!-- 2. PACKAGES: QuickWash / Detail / Full Detail, a price row on each spoken name -->
-{host("packages", cut["p1"], cut["v1"], 2)}
-      <!-- 3. EVERY PACKAGE, 50% OFF + WE COME TO YOU: the van dolly -->
-{host("every", cut["v1"], cut["a1"], 3)}
+      <!-- 1. HOOK: detailer at the grille, then the van dolly on "We're"; "{CITY}" chip + "50% OFF" from frame 0, "We come to you." on "comes" -->
+{host("hook", 0, cut["c1"], 1)}
+      <!-- 2. PACKAGES: "Pick your package" on "You can choose..." (rinse to gloss), then QuickWash / Detail / Full Detail, a price row on each spoken name -->
+{host("packages", cut["c1"], cut["c2"], 2)}
+      <!-- 3. EVERY PACKAGE, 50% OFF: the clean Volvo -->
+{host("every", cut["c2"], cut["a1"], 3)}
       <!-- 4. APP PROOF: real screenshots: service list -> time slot -> checkout -> NEWUSER50 applied ("code") -> $99 -> $49.50 -->
 {host("app", cut["a1"], cut["e1"], 4)}
       <!-- 5. END CARD on "Download": App Store header card, badges, NEWUSER50 ticket -->
